@@ -1,1 +1,218 @@
-<p>dashboard works!</p>
+<!-- Đường dẫn: src/app/features/student/dashboard/dashboard.component.html -->
+
+<div class="dashboard-container">
+    <!-- Welcome Header -->
+    <div class="welcome-header">
+        <div class="welcome-content">
+            <div class="welcome-text">
+                <h1 class="welcome-title">Welcome back, {{getStudentName()}}! 👋</h1>
+                <p class="welcome-subtitle">Here's your academic overview for today</p>
+            </div>
+            <div class="welcome-actions">
+                <button mat-raised-button color="primary" class="refresh-btn" (click)="refreshDashboard()" matTooltip="Refresh dashboard">
+                    <mat-icon>refresh</mat-icon>
+                    <span>Refresh</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-card total-courses">
+                <div class="stat-icon">
+                    <mat-icon>school</mat-icon>
+                </div>
+                <div class="stat-content">
+                    <span class="stat-number">{{getTotalCourses()}}</span>
+                    <span class="stat-label">Total Courses</span>
+                </div>
+            </div>
+            
+            <div class="stat-card average-grade">
+                <div class="stat-icon">
+                    <mat-icon>grade</mat-icon>
+                </div>
+                <div class="stat-content">
+                    <span class="stat-number">{{getAverageGrade()}}</span>
+                    <span class="stat-label">Average Grade</span>
+                </div>
+            </div>
+            
+            <div class="stat-card attendance-rate">
+                <div class="stat-icon">
+                    <mat-icon>check_circle</mat-icon>
+                </div>
+                <div class="stat-content">
+                    <span class="stat-number">{{getAttendanceRate()}}%</span>
+                    <span class="stat-label">Attendance Rate</span>
+                </div>
+            </div>
+            
+            <div class="stat-card upcoming-classes">
+                <div class="stat-icon">
+                    <mat-icon>schedule</mat-icon>
+                </div>
+                <div class="stat-content">
+                    <span class="stat-number">{{getUpcomingClasses()}}</span>
+                    <span class="stat-label">Today's Classes</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="main-content">
+        <!-- Quick Actions -->
+        <div class="quick-actions-section">
+            <div class="section-header">
+                <h2 class="section-title">Quick Actions</h2>
+                <p class="section-subtitle">Access your most important features</p>
+            </div>
+            
+            <div class="actions-grid">
+                <div class="action-card" routerLink="/student/my-courses">
+                    <div class="action-icon courses">
+                        <mat-icon>book</mat-icon>
+                    </div>
+                    <div class="action-content">
+                        <h3>My Courses</h3>
+                        <p>View enrolled courses and grades</p>
+                    </div>
+                    <mat-icon class="arrow-icon">arrow_forward</mat-icon>
+                </div>
+                
+                <div class="action-card" routerLink="/student/schedule">
+                    <div class="action-icon schedule">
+                        <mat-icon>calendar_today</mat-icon>
+                    </div>
+                    <div class="action-content">
+                        <h3>My Schedule</h3>
+                        <p>Check your class schedule</p>
+                    </div>
+                    <mat-icon class="arrow-icon">arrow_forward</mat-icon>
+                </div>
+                
+                <div class="action-card" routerLink="/student/attendance">
+                    <div class="action-icon attendance">
+                        <mat-icon>checklist</mat-icon>
+                    </div>
+                    <div class="action-content">
+                        <h3>My Attendance</h3>
+                        <p>Track your attendance records</p>
+                    </div>
+                    <mat-icon class="arrow-icon">arrow_forward</mat-icon>
+                </div>
+                
+                <div class="action-card" routerLink="/student/grades">
+                    <div class="action-icon grades">
+                        <mat-icon>grading</mat-icon>
+                    </div>
+                    <div class="action-content">
+                        <h3>My Grades</h3>
+                        <p>View your academic performance</p>
+                    </div>
+                    <mat-icon class="arrow-icon">arrow_forward</mat-icon>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activities -->
+        <div class="recent-activities-section">
+            <div class="section-header">
+                <h2 class="section-title">Recent Activities</h2>
+                <p class="section-subtitle">Your latest academic updates</p>
+            </div>
+            
+            <div class="activities-list">
+                <div class="activity-item" *ngFor="let activity of getRecentActivities()">
+                    <div class="activity-icon" [class]="activity.type">
+                        <mat-icon>{{activity.icon}}</mat-icon>
+                    </div>
+                    <div class="activity-content">
+                        <h4 class="activity-title">{{activity.title}}</h4>
+                        <p class="activity-description">{{activity.description}}</p>
+                        <span class="activity-time">{{activity.time}}</span>
+                    </div>
+                </div>
+                
+                <div class="no-activities" *ngIf="getRecentActivities().length === 0">
+                    <mat-icon>info</mat-icon>
+                    <p>No recent activities to display</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Today's Schedule -->
+        <div class="today-schedule-section">
+            <div class="section-header">
+                <h2 class="section-title">Today's Schedule</h2>
+                <p class="section-subtitle">Your classes for today</p>
+            </div>
+            
+            <div class="schedule-list">
+                <div class="schedule-item" *ngFor="let class of getTodayClasses()">
+                    <div class="class-time">
+                        <span class="time">{{class.startTime}}</span>
+                        <span class="duration">{{class.duration}}</span>
+                    </div>
+                    <div class="class-info">
+                        <h4 class="class-name">{{class.courseName}}</h4>
+                        <p class="class-location">{{class.location}}</p>
+                        <p class="class-teacher">{{class.teacherName}}</p>
+                    </div>
+                    <div class="class-status" [class]="class.status">
+                        <mat-icon>{{class.statusIcon}}</mat-icon>
+                        <span>{{class.statusText}}</span>
+                    </div>
+                </div>
+                
+                <div class="no-classes" *ngIf="getTodayClasses().length === 0">
+                    <mat-icon>event_available</mat-icon>
+                    <p>No classes scheduled for today</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Academic Progress -->
+        <div class="progress-section">
+            <div class="section-header">
+                <h2 class="section-title">Academic Progress</h2>
+                <p class="section-subtitle">Your semester overview</p>
+            </div>
+            
+            <div class="progress-cards">
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <h4>Overall GPA</h4>
+                        <span class="progress-value">{{getOverallGPA()}}</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" [style.width.%]="getGPAPercentage()"></div>
+                    </div>
+                </div>
+                
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <h4>Attendance Rate</h4>
+                        <span class="progress-value">{{getAttendanceRate()}}%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" [style.width.%]="getAttendanceRate()"></div>
+                    </div>
+                </div>
+                
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <h4>Completed Assignments</h4>
+                        <span class="progress-value">{{getCompletedAssignments()}}/{{getTotalAssignments()}}</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" [style.width.%]="getAssignmentPercentage()"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

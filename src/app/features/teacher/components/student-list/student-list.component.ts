@@ -7,6 +7,7 @@ import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { TeacherService, StudentInCourse } from '../../services/teacher.service';
+import { finalize } from 'rxjs/operators';
 
 @Component({
   selector: 'app-student-list',
@@ -15,8 +16,8 @@ import { TeacherService, StudentInCourse } from '../../services/teacher.service'
   styleUrls: ['./student-list.component.scss']
 })
 export class StudentListComponent implements OnInit, AfterViewInit {
-  // Cấu hình bảng
-  displayedColumns: string[] = ['studentId', 'fullName', 'email', 'enrolledAt'];
+  // **CẢI TIẾN UI:** Thêm cột 'avatar'
+  displayedColumns: string[] = ['avatar', 'studentId', 'fullName', 'email', 'enrolledAt'];
   dataSource = new MatTableDataSource<StudentInCourse>();
   isLoading = true;
   private courseId!: number;
@@ -26,12 +27,11 @@ export class StudentListComponent implements OnInit, AfterViewInit {
 
   constructor(
     private teacherService: TeacherService,
-    private route: ActivatedRoute, // Dùng để lấy ID từ route cha
+    private route: ActivatedRoute,
     private snackBar: MatSnackBar
   ) {}
 
   ngOnInit(): void {
-    // Lấy courseId từ route cha (CourseDetailComponent)
     const id = this.route.parent?.snapshot.paramMap.get('id');
     if (id) {
       this.courseId = +id;
@@ -49,16 +49,19 @@ export class StudentListComponent implements OnInit, AfterViewInit {
 
   loadStudents(): void {
     this.isLoading = true;
-    this.teacherService.getStudentsByCourse(this.courseId).subscribe({
-      next: (data) => {
-        this.dataSource.data = data;
-        this.isLoading = false;
-      },
-      error: (err) => {
-        this.isLoading = false;
-        this.showNotification('Error loading student list', 'error');
-      }
-    });
+    this.teacherService.getStudentsByCourse(this.courseId)
+      .pipe(
+        // **CẢI TIẾN UX:** Đảm bảo spinner luôn tắt
+        finalize(() => this.isLoading = false)
+      )
+      .subscribe({
+        next: (data) => {
+          this.dataSource.data = data;
+        },
+        error: (err) => {
+          this.showNotification('Error loading student list', 'error');
+        }
+      });
   }
 
   applyFilter(event: Event): void {
@@ -66,10 +69,21 @@ export class StudentListComponent implements OnInit, AfterViewInit {
     this.dataSource.filter = filterValue.trim().toLowerCase();
   }
 
+  // **CẢI TIẾN UI:** Hàm để lấy chữ cái đầu cho avatar
+  getAvatarText(name: string): string {
+    if (!name || name.trim() === 'N/A') {
+      return '?';
+    }
+    const nameParts = name.trim().split(' ');
+    const firstInitial = nameParts[0] ? nameParts[0][0] : '';
+    const lastInitial = nameParts.length > 1 ? nameParts[nameParts.length - 1][0] : '';
+    return (firstInitial + lastInitial).toUpperCase();
+  }
+
   private showNotification(message: string, panelClass: 'success' | 'error'): void {
     this.snackBar.open(message, 'Close', {
       duration: 3000,
-      panelClass: [panelClass]
+      panelClass: [panelClass, 'custom-snackbar']
     });
   }
 }

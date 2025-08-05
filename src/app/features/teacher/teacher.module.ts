@@ -36,6 +36,10 @@ import { AttendanceDialogComponent } from './components/dialogs/attendance-dialo
 import { MyScheduleComponent } from './components/my-schedule/my-schedule.component';
 import { CalendarModule, DateAdapter } from 'angular-calendar';
 import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
+import { ScheduleEventDialogComponent } from './components/dialogs/schedule-event-dialog/schedule-event-dialog.component';
+import { MatChipsModule } from '@angular/material/chips';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatSelectModule } from '@angular/material/select';
 
 
 @NgModule({
@@ -48,7 +52,8 @@ import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
     GradeDialogComponent,
     DashboardComponent,
     AttendanceDialogComponent,
-    MyScheduleComponent
+    MyScheduleComponent,
+    ScheduleEventDialogComponent
   ],
   imports: [
     CommonModule,
@@ -72,6 +77,8 @@ import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
     MatListModule,
     MatDatepickerModule,
     MatNativeDateModule,
+    MatChipsModule,
+    MatTooltipModule,
     CalendarModule.forRoot({
       provide: DateAdapter,
       useFactory: adapterFactory,

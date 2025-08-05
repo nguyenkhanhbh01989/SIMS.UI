@@ -1,0 +1,614 @@
+// Đường dẫn: src/app/features/student/dashboard/dashboard.component.scss
+
+// Variables
+$primary-color: #2563eb;
+$primary-light: #3b82f6;
+$success-color: #10b981;
+$warning-color: #f59e0b;
+$danger-color: #ef4444;
+$background-light: #f8fafc;
+$background-card: #ffffff;
+$text-primary: #1e293b;
+$text-secondary: #64748b;
+$border-color: #e2e8f0;
+$shadow-light: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+$shadow-medium: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+$shadow-heavy: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+
+.dashboard-container {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+  background: $background-light;
+  min-height: 100vh;
+}
+
+// Welcome Header
+.welcome-header {
+  background: linear-gradient(135deg, $primary-color, $primary-light);
+  border-radius: 20px;
+  padding: 32px;
+  margin-bottom: 32px;
+  color: white;
+  box-shadow: $shadow-heavy;
+}
+
+.welcome-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+
+  .welcome-text {
+    flex: 1;
+
+    .welcome-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      line-height: 1.2;
+    }
+
+    .welcome-subtitle {
+      font-size: 1.125rem;
+      margin: 0;
+      opacity: 0.9;
+      font-weight: 400;
+    }
+  }
+
+  .welcome-actions {
+    .refresh-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateY(-2px);
+        box-shadow: $shadow-medium;
+      }
+
+      mat-icon {
+        margin-right: 8px;
+      }
+    }
+  }
+}
+
+// Quick Stats
+.stats-section {
+  margin-bottom: 32px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.stat-card {
+  background: $background-card;
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: $shadow-medium;
+  border: 1px solid $border-color;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-heavy;
+  }
+
+  .stat-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+
+    &.total-courses {
+      background: linear-gradient(135deg, $primary-color, $primary-light);
+    }
+
+    &.average-grade {
+      background: linear-gradient(135deg, $success-color, #059669);
+    }
+
+    &.attendance-rate {
+      background: linear-gradient(135deg, $warning-color, #d97706);
+    }
+
+    &.upcoming-classes {
+      background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+    }
+
+    mat-icon {
+      font-size: 28px;
+      width: 28px;
+      height: 28px;
+    }
+  }
+
+  .stat-content {
+    flex: 1;
+
+    .stat-number {
+      display: block;
+      font-size: 2rem;
+      font-weight: 700;
+      color: $text-primary;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.875rem;
+      color: $text-secondary;
+      font-weight: 500;
+    }
+  }
+}
+
+// Main Content
+.main-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 24px;
+}
+
+// Section Headers
+.section-header {
+  margin-bottom: 20px;
+
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: $text-primary;
+    margin: 0 0 8px 0;
+  }
+
+  .section-subtitle {
+    color: $text-secondary;
+    font-size: 0.875rem;
+    margin: 0;
+  }
+}
+
+// Quick Actions
+.quick-actions-section {
+  background: $background-card;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: $shadow-medium;
+  border: 1px solid $border-color;
+}
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.action-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid $border-color;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-medium;
+    border-color: $primary-color;
+  }
+
+  .action-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+
+    &.courses {
+      background: linear-gradient(135deg, $primary-color, $primary-light);
+    }
+
+    &.schedule {
+      background: linear-gradient(135deg, $warning-color, #d97706);
+    }
+
+    &.attendance {
+      background: linear-gradient(135deg, $success-color, #059669);
+    }
+
+    &.grades {
+      background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+    }
+
+    mat-icon {
+      font-size: 24px;
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  .action-content {
+    flex: 1;
+
+    h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: $text-primary;
+      margin: 0 0 4px 0;
+    }
+
+    p {
+      font-size: 0.875rem;
+      color: $text-secondary;
+      margin: 0;
+    }
+  }
+
+  .arrow-icon {
+    color: $text-secondary;
+    transition: transform 0.3s ease;
+  }
+
+  &:hover .arrow-icon {
+    transform: translateX(4px);
+  }
+}
+
+// Recent Activities
+.recent-activities-section {
+  background: $background-card;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: $shadow-medium;
+  border: 1px solid $border-color;
+}
+
+.activities-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid $border-color;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: $background-light;
+    transform: translateX(4px);
+  }
+
+  .activity-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    flex-shrink: 0;
+
+    &.grade {
+      background: linear-gradient(135deg, $success-color, #059669);
+    }
+
+    &.attendance {
+      background: linear-gradient(135deg, $primary-color, $primary-light);
+    }
+
+    &.schedule {
+      background: linear-gradient(135deg, $warning-color, #d97706);
+    }
+
+    mat-icon {
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  .activity-content {
+    flex: 1;
+
+    .activity-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: $text-primary;
+      margin: 0 0 4px 0;
+    }
+
+    .activity-description {
+      font-size: 0.875rem;
+      color: $text-secondary;
+      margin: 0 0 8px 0;
+    }
+
+    .activity-time {
+      font-size: 0.75rem;
+      color: $text-secondary;
+      font-weight: 500;
+    }
+  }
+}
+
+.no-activities {
+  text-align: center;
+  padding: 32px;
+  color: $text-secondary;
+
+  mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.875rem;
+  }
+}
+
+// Today's Schedule
+.today-schedule-section {
+  background: $background-card;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: $shadow-medium;
+  border: 1px solid $border-color;
+}
+
+.schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.schedule-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid $border-color;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: $background-light;
+    transform: translateX(4px);
+  }
+
+  .class-time {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 80px;
+
+    .time {
+      font-size: 1rem;
+      font-weight: 600;
+      color: $text-primary;
+    }
+
+    .duration {
+      font-size: 0.75rem;
+      color: $text-secondary;
+    }
+  }
+
+  .class-info {
+    flex: 1;
+
+    .class-name {
+      font-size: 1rem;
+      font-weight: 600;
+      color: $text-primary;
+      margin: 0 0 4px 0;
+    }
+
+    .class-location,
+    .class-teacher {
+      font-size: 0.875rem;
+      color: $text-secondary;
+      margin: 0 0 2px 0;
+    }
+  }
+
+  .class-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    &.upcoming {
+      background: rgba(37, 99, 235, 0.1);
+      color: $primary-color;
+    }
+
+    &.ongoing {
+      background: rgba(245, 158, 11, 0.1);
+      color: $warning-color;
+    }
+
+    &.completed {
+      background: rgba(16, 185, 129, 0.1);
+      color: $success-color;
+    }
+
+    mat-icon {
+      font-size: 16px;
+      width: 16px;
+      height: 16px;
+    }
+  }
+}
+
+.no-classes {
+  text-align: center;
+  padding: 32px;
+  color: $text-secondary;
+
+  mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.875rem;
+  }
+}
+
+// Academic Progress
+.progress-section {
+  background: $background-card;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: $shadow-medium;
+  border: 1px solid $border-color;
+}
+
+.progress-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.progress-card {
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+
+    h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: $text-primary;
+      margin: 0;
+    }
+
+    .progress-value {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: $primary-color;
+    }
+  }
+
+  .progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 4px;
+    overflow: hidden;
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, $primary-color, $primary-light);
+      border-radius: 4px;
+      transition: width 0.3s ease;
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 1024px) {
+  .main-content {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .actions-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 16px;
+  }
+
+  .welcome-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+
+    .welcome-title {
+      font-size: 2rem;
+    }
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .actions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .schedule-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+
+    .class-time {
+      flex-direction: row;
+      min-width: auto;
+    }
+  }
+}
+
+// Dark mode support
+@media (prefers-color-scheme: dark) {
+  .dashboard-container {
+    background: #0f172a;
+  }
+
+  .stat-card,
+  .quick-actions-section,
+  .recent-activities-section,
+  .today-schedule-section,
+  .progress-section {
+    background: #1e293b;
+    border-color: #334155;
+  }
+
+  .welcome-header {
+    background: linear-gradient(135deg, #1e40af, #3b82f6);
+  }
+}

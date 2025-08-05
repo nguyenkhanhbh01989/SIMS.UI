@@ -1,0 +1,47 @@
+<!-- Đường dẫn: src/app/features/teacher/components/dialogs/schedule-event-dialog/schedule-event-dialog.component.html -->
+
+<div class="dialog-header" [style.backgroundColor]="event.color?.primary">
+    <h1 mat-dialog-title>
+        <mat-icon>event</mat-icon>
+        <span>Event Details</span>
+    </h1>
+</div>
+
+<div mat-dialog-content>
+    <div class="info-row">
+        <mat-icon>school</mat-icon>
+        <div class="info-text">
+            <span class="label">Course</span>
+            <span class="value">{{ event.meta.courseName }}</span>
+        </div>
+    </div>
+    <div class="info-row">
+        <mat-icon>schedule</mat-icon>
+        <div class="info-text">
+            <span class="label">Time</span>
+            <span class="value">{{ event.start | date:'shortTime' }} - {{ event.end | date:'shortTime' }}</span>
+        </div>
+    </div>
+    <div class="info-row">
+        <mat-icon>location_on</mat-icon>
+        <div class="info-text">
+            <span class="label">Location</span>
+            <span class="value">{{ event.meta.location }}</span>
+        </div>
+    </div>
+    <div class="info-row">
+        <mat-icon>person</mat-icon>
+        <div class="info-text">
+            <span class="label">Teacher</span>
+            <span class="value">{{ event.meta.teacherName }}</span>
+        </div>
+    </div>
+</div>
+
+<div mat-dialog-actions align="end">
+    <button mat-button (click)="onClose()">Close</button>
+    <button mat-flat-button color="primary" [routerLink]="['/teacher/courses', event.meta.courseId]" (click)="onClose()">
+    <mat-icon>settings</mat-icon>
+    <span>Manage Course</span>
+  </button>
+</div>

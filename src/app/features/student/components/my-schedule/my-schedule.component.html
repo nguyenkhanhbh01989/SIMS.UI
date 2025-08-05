@@ -1,42 +1,162 @@
 <!-- Đường dẫn: src/app/features/student/components/my-schedule/my-schedule.component.html -->
 
 <div class="schedule-container">
-    <div class="header">
+    <!-- Header Section -->
+    <div class="page-header">
+        <div class="header-content">
+            <div class="header-text">
+                <h1 class="page-title">My Academic Schedule</h1>
+                <p class="page-subtitle">Manage your class schedule and track attendance</p>
+            </div>
+            <div class="header-actions">
+                <button mat-raised-button color="primary" class="refresh-button" (click)="loadSchedule()" matTooltip="Refresh schedule">
+                    <mat-icon>refresh</mat-icon>
+                    <span>Refresh</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calendar Navigation -->
+    <div class="calendar-header">
         <div class="calendar-nav">
-            <button mat-icon-button mwlCalendarPreviousView [view]="view" [(viewDate)]="viewDate">
-        <mat-icon>chevron_left</mat-icon>
-      </button>
-            <button mat-button mwlCalendarToday [(viewDate)]="viewDate">Today</button>
-            <button mat-icon-button mwlCalendarNextView [view]="view" [(viewDate)]="viewDate">
-        <mat-icon>chevron_right</mat-icon>
-      </button>
+            <button mat-icon-button mwlCalendarPreviousView [view]="view" [(viewDate)]="viewDate" class="nav-button" matTooltip="Previous">
+                <mat-icon>chevron_left</mat-icon>
+            </button>
+            <button mat-button mwlCalendarToday [(viewDate)]="viewDate" class="today-button">
+                <mat-icon>today</mat-icon>
+                <span>Today</span>
+            </button>
+            <button mat-icon-button mwlCalendarNextView [view]="view" [(viewDate)]="viewDate" class="nav-button" matTooltip="Next">
+                <mat-icon>chevron_right</mat-icon>
+            </button>
             <h2 class="view-date-title">{{ viewDate | calendarDate:(view + 'ViewTitle'):'en' }}</h2>
         </div>
+        
         <div class="view-switch">
-            <button mat-stroked-button (click)="setView(CalendarView.Month)" [class.active]="view === CalendarView.Month">Month</button>
-            <button mat-stroked-button (click)="setView(CalendarView.Week)" [class.active]="view === CalendarView.Week">Week</button>
-            <button mat-stroked-button (click)="setView(CalendarView.Day)" [class.active]="view === CalendarView.Day">Day</button>
+            <button mat-stroked-button 
+                    (click)="setView(CalendarView.Month)" 
+                    [class.active]="view === CalendarView.Month"
+                    class="view-button">
+                <mat-icon>calendar_view_month</mat-icon>
+                <span>Month</span>
+            </button>
+            <button mat-stroked-button 
+                    (click)="setView(CalendarView.Week)" 
+                    [class.active]="view === CalendarView.Week"
+                    class="view-button">
+                <mat-icon>calendar_view_week</mat-icon>
+                <span>Week</span>
+            </button>
+            <button mat-stroked-button 
+                    (click)="setView(CalendarView.Day)" 
+                    [class.active]="view === CalendarView.Day"
+                    class="view-button">
+                <mat-icon>calendar_view_day</mat-icon>
+                <span>Day</span>
+            </button>
         </div>
     </div>
 
-    <!-- Chú thích (Legend) -->
-    <div class="legend">
-        <div class="legend-item"><span class="color-box attended"></span> Attended</div>
-        <div class="legend-item"><span class="color-box absent"></span> Absent</div>
-        <div class="legend-item"><span class="color-box upcoming"></span> Upcoming</div>
+    <!-- Legend Section -->
+    <div class="legend-section">
+        <div class="legend-title">
+            <mat-icon>info</mat-icon>
+            <span>Schedule Legend</span>
+        </div>
+        <div class="legend-items">
+            <div class="legend-item">
+                <div class="legend-color attended"></div>
+                <span class="legend-text">Attended</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color absent"></div>
+                <span class="legend-text">Absent</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color upcoming"></div>
+                <span class="legend-text">Upcoming</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color completed"></div>
+                <span class="legend-text">Completed</span>
+            </div>
+        </div>
     </div>
 
-    <div *ngIf="isLoading" class="loading-shade">
-        <mat-spinner></mat-spinner>
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="loading-container">
+        <div class="loading-content">
+            <mat-spinner diameter="48"></mat-spinner>
+            <p class="loading-text">Loading your schedule...</p>
+        </div>
     </div>
 
-    <!-- Lịch -->
-    <div [hidden]="isLoading" [ngSwitch]="view">
-        <mwl-calendar-month-view *ngSwitchCase="CalendarView.Month" [viewDate]="viewDate" [events]="events">
-        </mwl-calendar-month-view>
-        <mwl-calendar-week-view *ngSwitchCase="CalendarView.Week" [viewDate]="viewDate" [events]="events">
-        </mwl-calendar-week-view>
-        <mwl-calendar-day-view *ngSwitchCase="CalendarView.Day" [viewDate]="viewDate" [events]="events">
-        </mwl-calendar-day-view>
+    <!-- Calendar Content -->
+    <div class="calendar-content" [hidden]="isLoading">
+        <div class="calendar-wrapper">
+            <div [ngSwitch]="view" class="calendar-view">
+                <mwl-calendar-month-view 
+                    *ngSwitchCase="CalendarView.Month" 
+                    [viewDate]="viewDate" 
+                    [events]="events"
+                    class="calendar-component">
+                </mwl-calendar-month-view>
+                
+                <mwl-calendar-week-view 
+                    *ngSwitchCase="CalendarView.Week" 
+                    [viewDate]="viewDate" 
+                    [events]="events"
+                    class="calendar-component">
+                </mwl-calendar-week-view>
+                
+                <mwl-calendar-day-view 
+                    *ngSwitchCase="CalendarView.Day" 
+                    [viewDate]="viewDate" 
+                    [events]="events"
+                    class="calendar-component">
+                </mwl-calendar-day-view>
+            </div>
+        </div>
+
+        <!-- Schedule Summary -->
+        <div class="schedule-summary">
+            <div class="summary-header">
+                <h3 class="summary-title">Schedule Summary</h3>
+                <p class="summary-subtitle">Quick overview of your academic activities</p>
+            </div>
+            
+            <div class="summary-stats">
+                <div class="summary-card">
+                    <div class="summary-icon total">
+                        <mat-icon>schedule</mat-icon>
+                    </div>
+                    <div class="summary-content">
+                        <span class="summary-number">{{getTotalClasses()}}</span>
+                        <span class="summary-label">Total Classes</span>
+                    </div>
+                </div>
+                
+                <div class="summary-card">
+                    <div class="summary-icon attended">
+                        <mat-icon>check_circle</mat-icon>
+                    </div>
+                    <div class="summary-content">
+                        <span class="summary-number">{{getAttendedClasses()}}</span>
+                        <span class="summary-label">Attended</span>
+                    </div>
+                </div>
+                
+                <div class="summary-card">
+                    <div class="summary-icon upcoming">
+                        <mat-icon>upcoming</mat-icon>
+                    </div>
+                    <div class="summary-content">
+                        <span class="summary-number">{{getUpcomingClasses()}}</span>
+                        <span class="summary-label">Upcoming</span>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>

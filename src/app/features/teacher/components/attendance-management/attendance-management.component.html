@@ -1,73 +1,201 @@
 <!-- Đường dẫn: src/app/features/teacher/components/attendance-management/attendance-management.component.html -->
 
-<div class="list-container">
-    <div class="toolbar">
-        <mat-form-field appearance="outline" class="date-filter">
-            <mat-label>Filter by Date</mat-label>
-            <input matInput [matDatepicker]="picker" [formControl]="dateFilter" readonly>
-            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
-            <mat-datepicker #picker></mat-datepicker>
-            <button *ngIf="dateFilter.value" mat-icon-button matSuffix (click)="dateFilter.setValue(null)" matTooltip="Clear Date">
-        <mat-icon>close</mat-icon>
-      </button>
-        </mat-form-field>
-
-        <span class="spacer"></span>
-
-        <button mat-stroked-button color="primary" (click)="openAttendanceDialog()">
-      <mat-icon>add_task</mat-icon>
-      New Session
-    </button>
-        <button mat-icon-button (click)="loadAttendance()" matTooltip="Refresh Data">
-      <mat-icon>refresh</mat-icon>
-    </button>
+<div class="attendance-container">
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="header-content">
+            <div class="header-text">
+                <h1 class="page-title">Attendance Management</h1>
+                <p class="page-subtitle">Track and manage student attendance for your course</p>
+            </div>
+            <div class="header-actions">
+                <button mat-raised-button color="primary" (click)="openAttendanceDialog()" class="new-session-btn">
+                    <mat-icon>add_task</mat-icon>
+                    <span>New Session</span>
+                </button>
+                <button mat-icon-button (click)="loadAttendance()" class="refresh-btn" matTooltip="Refresh Data">
+                    <mat-icon>refresh</mat-icon>
+                </button>
+            </div>
+        </div>
     </div>
 
-    <div *ngIf="isLoading" class="loading-shade">
-        <mat-spinner></mat-spinner>
+    <!-- Filter Section -->
+    <div class="filter-section">
+        <div class="filter-card">
+            <div class="filter-header">
+                <mat-icon class="filter-icon">filter_list</mat-icon>
+                <h3 class="filter-title">Filter Options</h3>
+            </div>
+            <div class="filter-content">
+                <mat-form-field appearance="outline" class="date-filter">
+                    <mat-label>Filter by Date</mat-label>
+                    <input matInput [matDatepicker]="picker" [formControl]="dateFilter" readonly placeholder="Select a date to filter">
+                    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                    <button *ngIf="dateFilter.value" mat-icon-button matSuffix (click)="dateFilter.setValue(null)" 
+                            matTooltip="Clear Date" class="clear-btn">
+                        <mat-icon>close</mat-icon>
+                    </button>
+                </mat-form-field>
+            </div>
+        </div>
     </div>
 
-    <div class="table-container mat-elevation-z8" [hidden]="isLoading">
-        <table mat-table [dataSource]="dataSource" matSort>
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="loading-container">
+        <div class="loading-content">
+            <mat-spinner diameter="48"></mat-spinner>
+            <p class="loading-text">Loading attendance data...</p>
+        </div>
+    </div>
 
-            <!-- Attendance Date Column -->
-            <ng-container matColumnDef="attendanceDate">
-                <th mat-header-cell *matHeaderCellDef mat-sort-header> Date </th>
-                <td mat-cell *matCellDef="let row"> {{row.attendanceDate | date:'longDate'}} </td>
-            </ng-container>
+    <!-- Main Content -->
+    <div class="main-content" [hidden]="isLoading">
+        <!-- Statistics Cards -->
+        <div class="stats-section">
+            <div class="stat-card">
+                <div class="stat-icon present">
+                    <mat-icon>check_circle</mat-icon>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number">{{ getPresentCount() }}</div>
+                    <div class="stat-label">Present</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon absent">
+                    <mat-icon>cancel</mat-icon>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number">{{ getAbsentCount() }}</div>
+                    <div class="stat-label">Absent</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon total">
+                    <mat-icon>people</mat-icon>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number">{{ getTotalCount() }}</div>
+                    <div class="stat-label">Total Students</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon attendance-rate">
+                    <mat-icon>trending_up</mat-icon>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number">{{ getAttendanceRate() }}%</div>
+                    <div class="stat-label">Attendance Rate</div>
+                </div>
+            </div>
+        </div>
 
-            <!-- Student Name Column -->
-            <ng-container matColumnDef="studentName">
-                <th mat-header-cell *matHeaderCellDef mat-sort-header> Student Name </th>
-                <td mat-cell *matCellDef="let row"> {{row.studentName}} </td>
-            </ng-container>
+        <!-- Table Section -->
+        <div class="table-section">
+            <div class="table-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <mat-icon class="title-icon">list</mat-icon>
+                        <h3 class="title-text">Attendance Records</h3>
+                    </div>
+                    <div class="card-subtitle">
+                        Showing {{ dataSource.data.length }} records
+                    </div>
+                </div>
 
-            <!-- Status Column -->
-            <ng-container matColumnDef="isPresent">
-                <th mat-header-cell *matHeaderCellDef mat-sort-header> Status </th>
-                <td mat-cell *matCellDef="let row">
-                    <span class="status" [class.status-present]="row.isPresent" [class.status-absent]="!row.isPresent">
-            {{ row.isPresent ? 'Present' : 'Absent' }}
-          </span>
-                </td>
-            </ng-container>
+                <div class="table-wrapper">
+                    <table mat-table [dataSource]="dataSource" matSort class="attendance-table">
+                        <!-- Attendance Date Column -->
+                        <ng-container matColumnDef="attendanceDate">
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header class="date-header">
+                                <div class="header-content">
+                                    <mat-icon>event</mat-icon>
+                                    <span>Date</span>
+                                </div>
+                            </th>
+                            <td mat-cell *matCellDef="let row" class="date-cell">
+                                <div class="date-content">
+                                    <div class="date-main">{{ row.attendanceDate | date:'MMM dd' }}</div>
+                                    <div class="date-sub">{{ row.attendanceDate | date:'yyyy' }}</div>
+                                </div>
+                            </td>
+                        </ng-container>
 
-            <!-- Note Column -->
-            <ng-container matColumnDef="note">
-                <th mat-header-cell *matHeaderCellDef> Note </th>
-                <td mat-cell *matCellDef="let row"> {{row.note || '-'}} </td>
-            </ng-container>
+                        <!-- Student Name Column -->
+                        <ng-container matColumnDef="studentName">
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header class="student-header">
+                                <div class="header-content">
+                                    <mat-icon>person</mat-icon>
+                                    <span>Student Name</span>
+                                </div>
+                            </th>
+                            <td mat-cell *matCellDef="let row" class="student-cell">
+                                <div class="student-info">
+                                    <div class="student-avatar">
+                                        <mat-icon>account_circle</mat-icon>
+                                    </div>
+                                    <div class="student-name">{{ row.studentName }}</div>
+                                </div>
+                            </td>
+                        </ng-container>
 
-            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                        <!-- Status Column -->
+                        <ng-container matColumnDef="isPresent">
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header class="status-header">
+                                <div class="header-content">
+                                    <mat-icon>checklist</mat-icon>
+                                    <span>Status</span>
+                                </div>
+                            </th>
+                            <td mat-cell *matCellDef="let row" class="status-cell">
+                                <div class="status-badge" [class.status-present]="row.isPresent" [class.status-absent]="!row.isPresent">
+                                    <mat-icon class="status-icon">{{ row.isPresent ? 'check_circle' : 'cancel' }}</mat-icon>
+                                    <span class="status-text">{{ row.isPresent ? 'Present' : 'Absent' }}</span>
+                                </div>
+                            </td>
+                        </ng-container>
 
-            <tr class="mat-row" *matNoDataRow>
-                <td class="mat-cell" [attr.colspan]="displayedColumns.length">
-                    No attendance data found for the selected date.
-                </td>
-            </tr>
-        </table>
+                        <!-- Note Column -->
+                        <ng-container matColumnDef="note">
+                            <th mat-header-cell *matHeaderCellDef class="note-header">
+                                <div class="header-content">
+                                    <mat-icon>note</mat-icon>
+                                    <span>Note</span>
+                                </div>
+                            </th>
+                            <td mat-cell *matCellDef="let row" class="note-cell">
+                                <div class="note-content" *ngIf="row.note; else noNote">
+                                    {{ row.note }}
+                                </div>
+                                <ng-template #noNote>
+                                    <span class="no-note">-</span>
+                                </ng-template>
+                            </td>
+                        </ng-container>
 
-        <mat-paginator [pageSizeOptions]="[10, 25, 50]" showFirstLastButtons></mat-paginator>
+                        <tr mat-header-row *matHeaderRowDef="displayedColumns" class="table-header-row"></tr>
+                        <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="table-row"></tr>
+
+                        <!-- No Data Row -->
+                        <tr class="no-data-row" *matNoDataRow>
+                            <td class="no-data-cell" [attr.colspan]="displayedColumns.length">
+                                <div class="no-data-content">
+                                    <mat-icon class="no-data-icon">inbox</mat-icon>
+                                    <div class="no-data-text">
+                                        <h4>No attendance data found</h4>
+                                        <p>No attendance records available for the selected date.</p>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Paginator -->
+                <mat-paginator [pageSizeOptions]="[10, 25, 50]" showFirstLastButtons class="custom-paginator"></mat-paginator>
+            </div>
+        </div>
     </div>
 </div>

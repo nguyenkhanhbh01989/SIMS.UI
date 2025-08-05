@@ -1,26 +1,392 @@
 // Đường dẫn: src/app/layout/main-layout/main-layout.component.scss
+
+// Variables
+$primary-color: #2563eb;
+$primary-light: #3b82f6;
+$primary-dark: #1e40af;
+$success-color: #10b981;
+$warning-color: #f59e0b;
+$danger-color: #ef4444;
+$background-light: #f8fafc;
+$background-card: #ffffff;
+$text-primary: #1e293b;
+$text-secondary: #64748b;
+$border-color: #e2e8f0;
+$shadow-light: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+$shadow-medium: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+$shadow-heavy: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+
 .sidenav-container {
-    height: 100%;
+  height: 100vh;
+  background: $background-light;
 }
 
+// Sidenav Styling
 .sidenav {
-    width: 240px;
-}
+  width: 280px;
+  background: linear-gradient(180deg, $primary-dark 0%, $primary-color 100%);
+  border: none;
+  box-shadow: $shadow-heavy;
 
-.mat-toolbar.mat-primary {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-}
+  // Sidenav Header
+  .sidenav-header {
+    padding: 24px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 
-.spacer {
-    flex: 1 1 auto;
-}
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
 
-.main-content {
+      .logo-icon {
+        font-size: 32px;
+        width: 32px;
+        height: 32px;
+        color: white;
+      }
+
+      .logo-text {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: white;
+        margin: 0;
+      }
+    }
+
+    .logo-subtitle {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.75rem;
+      margin: 0;
+      font-weight: 400;
+    }
+  }
+
+  // User Profile Section
+  .user-profile {
     padding: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .user-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      mat-icon {
+        font-size: 24px;
+        width: 24px;
+        height: 24px;
+        color: white;
+      }
+    }
+
+    .user-info {
+      flex: 1;
+
+      .user-name {
+        font-size: 1rem;
+        font-weight: 600;
+        color: white;
+        margin: 0 0 4px 0;
+        line-height: 1.2;
+      }
+
+      .user-role {
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.8);
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+    }
+  }
+
+  // Navigation List
+  .nav-list {
+    padding: 16px 0;
+    background: transparent;
+
+    .nav-item {
+      margin: 4px 12px;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      color: rgba(255, 255, 255, 0.9);
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        transform: translateX(4px);
+      }
+
+      &.active-link {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        font-weight: 600;
+
+        .nav-icon {
+          color: white;
+        }
+      }
+
+      .nav-icon {
+        margin-right: 12px;
+        color: rgba(255, 255, 255, 0.8);
+        transition: color 0.3s ease;
+      }
+
+      .nav-text {
+        font-weight: 500;
+        font-size: 0.9rem;
+      }
+    }
+  }
+
+  // Sidenav Footer
+  .sidenav-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 16px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+    .logout-btn {
+      width: 100%;
+      color: rgba(255, 255, 255, 0.9);
+      border-radius: 8px;
+      padding: 8px 16px;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+      }
+
+      mat-icon {
+        margin-right: 8px;
+      }
+    }
+  }
 }
 
-.active-link {
-    background-color: rgba(0, 0, 0, 0.1);
+// Main Content Area
+.sidenav-content {
+  background: $background-light;
+}
+
+// Main Toolbar
+.main-toolbar {
+  background: $background-card;
+  border-bottom: 1px solid $border-color;
+  box-shadow: $shadow-light;
+  padding: 0 24px;
+  height: 64px;
+
+  .toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    .menu-toggle {
+      color: $text-secondary;
+      transition: all 0.3s ease;
+
+      &:hover {
+        color: $primary-color;
+        background: rgba(37, 99, 235, 0.1);
+      }
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      .breadcrumb-text {
+        font-size: 0.875rem;
+        color: $text-secondary;
+        font-weight: 500;
+      }
+
+      .breadcrumb-separator {
+        font-size: 16px;
+        width: 16px;
+        height: 16px;
+        color: $text-secondary;
+      }
+
+      .breadcrumb-current {
+        font-size: 0.875rem;
+        color: $text-primary;
+        font-weight: 600;
+      }
+    }
+  }
+
+  .toolbar-right {
+    margin-left: auto;
+
+    .user-menu {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+
+      .user-greeting {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+
+        .greeting-text {
+          font-size: 0.75rem;
+          color: $text-secondary;
+          line-height: 1;
+        }
+
+        .user-name {
+          font-size: 0.875rem;
+          color: $text-primary;
+          font-weight: 600;
+          line-height: 1.2;
+        }
+      }
+
+      .user-avatar-btn {
+        color: $primary-color;
+        transition: all 0.3s ease;
+
+        &:hover {
+          background: rgba(37, 99, 235, 0.1);
+          transform: scale(1.1);
+        }
+      }
+    }
+  }
+}
+
+// User Dropdown Menu
+.user-dropdown {
+  .mat-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+
+    mat-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+
+// Main Content
+.main-content {
+  padding: 24px;
+  min-height: calc(100vh - 64px);
+  background: $background-light;
+}
+
+// Responsive Design
+@media (max-width: 1024px) {
+  .sidenav {
+    width: 260px;
+  }
+
+  .main-toolbar {
+    padding: 0 16px;
+
+    .breadcrumb {
+      display: none;
+    }
+  }
+
+  .main-content {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidenav {
+    width: 240px;
+
+    .sidenav-header {
+      padding: 16px;
+
+      .logo-container {
+        .logo-text {
+          font-size: 1.25rem;
+        }
+      }
+    }
+
+    .user-profile {
+      padding: 16px;
+
+      .user-info {
+        .user-name {
+          font-size: 0.875rem;
+        }
+      }
+    }
+  }
+
+  .main-toolbar {
+    padding: 0 12px;
+
+    .toolbar-right {
+      .user-menu {
+        .user-greeting {
+          display: none;
+        }
+      }
+    }
+  }
+
+  .main-content {
+    padding: 12px;
+  }
+}
+
+// Dark mode support
+@media (prefers-color-scheme: dark) {
+  .sidenav-container {
+    background: #0f172a;
+  }
+
+  .sidenav-content {
+    background: #0f172a;
+  }
+
+  .main-toolbar {
+    background: #1e293b;
+    border-color: #334155;
+  }
+
+  .main-content {
+    background: #0f172a;
+  }
+
+  .breadcrumb-text,
+  .breadcrumb-separator {
+    color: #94a3b8;
+  }
+
+  .breadcrumb-current {
+    color: #f1f5f9;
+  }
+
+  .greeting-text {
+    color: #94a3b8;
+  }
+
+  .user-name {
+    color: #f1f5f9;
+  }
 }

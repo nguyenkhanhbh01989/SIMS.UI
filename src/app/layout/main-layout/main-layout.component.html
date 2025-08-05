@@ -3,28 +3,91 @@
 <mat-sidenav-container class="sidenav-container">
     <!-- Sidenav (Menu bên trái) -->
     <mat-sidenav #drawer class="sidenav" fixedInViewport [attr.role]="'navigation'" [mode]="'side'" [opened]="true">
-        <mat-toolbar>SIMS Menu</mat-toolbar>
-        <mat-nav-list>
-            <!-- Hiển thị các mục menu động dựa trên vai trò -->
-            <a mat-list-item *ngFor="let item of currentNavItems" [routerLink]="item.route" routerLinkActive="active-link">
-        {{ item.name }}
-      </a>
+        <!-- Sidenav Header -->
+        <div class="sidenav-header">
+            <div class="logo-container">
+                <mat-icon class="logo-icon">school</mat-icon>
+                <h2 class="logo-text">SIMS</h2>
+            </div>
+            <p class="logo-subtitle">Student Information Management System</p>
+        </div>
+
+        <!-- User Profile Section -->
+        <div class="user-profile" *ngIf="currentUser">
+            <div class="user-avatar">
+                <mat-icon>account_circle</mat-icon>
+            </div>
+            <div class="user-info">
+                <h3 class="user-name">{{ currentUser.fullName || 'User' }}</h3>
+                <span class="user-role">{{ userRoleDisplay }}</span>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <mat-nav-list class="nav-list">
+            <a mat-list-item 
+               *ngFor="let item of currentNavItems" 
+               [routerLink]="item.route" 
+               routerLinkActive="active-link"
+               class="nav-item">
+                <mat-icon class="nav-icon">{{ item.icon }}</mat-icon>
+                <span class="nav-text">{{ item.name }}</span>
+            </a>
         </mat-nav-list>
+
+        <!-- Sidenav Footer -->
+        <div class="sidenav-footer">
+            <button mat-button class="logout-btn" (click)="logout()">
+                <mat-icon>logout</mat-icon>
+                <span>Logout</span>
+            </button>
+        </div>
     </mat-sidenav>
 
-    <!-- Nội dung chính -->
-    <mat-sidenav-content>
-        <!-- Toolbar (Thanh công cụ trên cùng) -->
-        <mat-toolbar color="primary">
-            <span>Student Information Management System</span>
-            <span class="spacer"></span>
-            <span *ngIf="currentUser">Hello, {{ currentUser.fullName }}</span>
-            <button mat-icon-button (click)="logout()" aria-label="Logout button">
-        <mat-icon>logout</mat-icon>
-      </button>
+    <!-- Main Content Area -->
+    <mat-sidenav-content class="sidenav-content">
+        <!-- Top Toolbar -->
+        <mat-toolbar class="main-toolbar">
+            <div class="toolbar-left">
+                <button mat-icon-button class="menu-toggle" (click)="drawer.toggle()">
+                    <mat-icon>menu</mat-icon>
+                </button>
+                <div class="breadcrumb">
+                    <span class="breadcrumb-text">SIMS</span>
+                    <mat-icon class="breadcrumb-separator">chevron_right</mat-icon>
+                    <span class="breadcrumb-current">{{ getCurrentPageTitle() }}</span>
+                </div>
+            </div>
+
+            <div class="toolbar-right">
+                <div class="user-menu" *ngIf="currentUser">
+                    <div class="user-greeting">
+                        <span class="greeting-text">Welcome back,</span>
+                        <span class="user-name">{{ currentUser.fullName || 'User' }}</span>
+                    </div>
+                    <button mat-icon-button class="user-avatar-btn" [matMenuTriggerFor]="userMenu">
+                        <mat-icon>account_circle</mat-icon>
+                    </button>
+                    <mat-menu #userMenu="matMenu" class="user-dropdown">
+                        <button mat-menu-item>
+                            <mat-icon>person</mat-icon>
+                            <span>Profile</span>
+                        </button>
+                        <button mat-menu-item>
+                            <mat-icon>settings</mat-icon>
+                            <span>Settings</span>
+                        </button>
+                        <mat-divider></mat-divider>
+                        <button mat-menu-item (click)="logout()">
+                            <mat-icon>logout</mat-icon>
+                            <span>Logout</span>
+                        </button>
+                    </mat-menu>
+                </div>
+            </div>
         </mat-toolbar>
 
-        <!-- Nơi hiển thị nội dung của các trang con -->
+        <!-- Main Content -->
         <main class="main-content">
             <router-outlet></router-outlet>
         </main>

@@ -1,37 +1,537 @@
 // Đường dẫn: src/app/features/student/components/my-enrolled-courses/my-enrolled-courses.component.scss
+
+// Variables
+$primary-color: #2563eb;
+$primary-light: #3b82f6;
+$success-color: #10b981;
+$warning-color: #f59e0b;
+$danger-color: #ef4444;
+$background-light: #f8fafc;
+$background-card: #ffffff;
+$text-primary: #1e293b;
+$text-secondary: #64748b;
+$border-color: #e2e8f0;
+$shadow-light: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+$shadow-medium: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+$shadow-heavy: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+
 .courses-container {
-    padding: 24px;
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+  background: $background-light;
+  min-height: 100vh;
 }
 
-.header {
-    margin-bottom: 16px;
-    h1 {
-        margin: 0;
+// Header Section
+.page-header {
+  margin-bottom: 32px;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  gap: 24px;
+
+  .header-text {
+    flex: 1;
+
+    .page-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: $text-primary;
+      margin: 0 0 8px 0;
+      background: linear-gradient(135deg, $primary-color, $primary-light);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
+
+    .page-subtitle {
+      color: $text-secondary;
+      font-size: 1rem;
+      margin: 0;
+      font-weight: 400;
+    }
+  }
+
+  .header-actions {
+    .refresh-button {
+      border-radius: 12px;
+      padding: 8px 16px;
+      font-weight: 600;
+      box-shadow: $shadow-light;
+      transition: all 0.3s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: $shadow-medium;
+      }
+
+      mat-icon {
+        margin-right: 8px;
+      }
+    }
+  }
 }
 
-.filter-field {
-    width: 100%;
-    margin-bottom: 16px;
+// Course Statistics
+.course-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
 }
 
-.loading-shade {
+.stat-card {
+  background: $background-card;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: $shadow-medium;
+  border: 1px solid $border-color;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-heavy;
+  }
+
+  .stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
     display: flex;
-    justify-content: center;
     align-items: center;
-    padding: 48px;
+    justify-content: center;
+    color: white;
+
+    &.total {
+      background: linear-gradient(135deg, $primary-color, $primary-light);
+    }
+
+    &.active {
+      background: linear-gradient(135deg, $warning-color, #d97706);
+    }
+
+    &.completed {
+      background: linear-gradient(135deg, $success-color, #059669);
+    }
+
+    mat-icon {
+      font-size: 24px;
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  .stat-content {
+    display: flex;
+    flex-direction: column;
+
+    .stat-number {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: $text-primary;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.875rem;
+      color: $text-secondary;
+      font-weight: 500;
+    }
+  }
 }
 
-.table-container {
-    position: relative;
-    overflow: auto;
+// Search Section
+.search-section {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+
+  .search-field {
+    flex: 1;
+    min-width: 300px;
+  }
 }
 
-table {
-    width: 100%;
+// Loading State
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
 }
 
-.mat-column-actions {
-    width: 120px;
+.loading-content {
+  text-align: center;
+
+  .loading-text {
+    margin-top: 16px;
+    color: $text-secondary;
+    font-size: 1rem;
+  }
+}
+
+// Main Content
+.main-content {
+  .content-card {
+    background: $background-card;
+    border-radius: 20px;
+    box-shadow: $shadow-medium;
+    overflow: hidden;
+    border: 1px solid $border-color;
+  }
+
+  .card-header {
+    padding: 24px 24px 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: $text-primary;
+      margin: 0;
+    }
+
+    .card-subtitle {
+      .course-count {
+        color: $text-secondary;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+// Table Styles
+.table-wrapper {
+  padding: 0 24px 24px 24px;
+}
+
+.courses-table {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: $shadow-light;
+
+  .table-header-row {
+    background: linear-gradient(135deg, $background-light, #f1f5f9);
+
+    th {
+      padding: 16px;
+      font-weight: 600;
+      color: $text-primary;
+      border-bottom: 2px solid $border-color;
+
+      .header-content {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        mat-icon {
+          font-size: 18px;
+          width: 18px;
+          height: 18px;
+          color: $primary-color;
+        }
+      }
+    }
+  }
+
+  .table-row {
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: #f8fafc;
+    }
+
+    td {
+      padding: 16px;
+      border-bottom: 1px solid $border-color;
+    }
+  }
+
+  // ID Column
+  .id-cell {
+    .course-id {
+      font-family: 'Courier New', monospace;
+      font-weight: 600;
+      color: $primary-color;
+      background: rgba(37, 99, 235, 0.1);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.875rem;
+    }
+  }
+
+  // Name Column
+  .name-cell {
+    .course-info {
+      .course-name {
+        font-weight: 600;
+        color: $text-primary;
+        font-size: 0.95rem;
+        margin-bottom: 4px;
+      }
+
+      .course-description {
+        color: $text-secondary;
+        font-size: 0.8rem;
+      }
+    }
+  }
+
+  // Semester Column
+  .semester-cell {
+    .semester-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+      border: 1px solid #bae6fd;
+      border-radius: 20px;
+      color: #0369a1;
+      font-size: 0.875rem;
+      font-weight: 500;
+
+      .semester-icon {
+        font-size: 16px;
+        width: 16px;
+        height: 16px;
+        color: #0284c7;
+      }
+    }
+  }
+
+  // Teacher Column
+  .teacher-cell {
+    .teacher-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      .teacher-avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: $text-secondary;
+
+        mat-icon {
+          font-size: 20px;
+          width: 20px;
+          height: 20px;
+        }
+      }
+
+      .teacher-name {
+        font-weight: 500;
+        color: $text-primary;
+        font-size: 0.9rem;
+      }
+    }
+  }
+
+  // Actions Column
+  .actions-cell {
+    .action-buttons {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+
+      .action-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+
+        &.grades-btn {
+          color: $primary-color;
+          background: rgba(37, 99, 235, 0.1);
+
+          &:hover {
+            background: $primary-color;
+            color: white;
+            transform: scale(1.1);
+          }
+        }
+
+        &.attendance-btn {
+          color: $success-color;
+          background: rgba(16, 185, 129, 0.1);
+
+          &:hover {
+            background: $success-color;
+            color: white;
+            transform: scale(1.1);
+          }
+        }
+
+        &.schedule-btn {
+          color: $warning-color;
+          background: rgba(245, 158, 11, 0.1);
+
+          &:hover {
+            background: $warning-color;
+            color: white;
+            transform: scale(1.1);
+          }
+        }
+
+        mat-icon {
+          font-size: 18px;
+          width: 18px;
+          height: 18px;
+        }
+      }
+    }
+  }
+}
+
+// No Data State
+.no-data-row {
+  td {
+    padding: 48px 24px;
     text-align: center;
+  }
+}
+
+.no-data-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  color: $text-secondary;
+
+  .no-data-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    color: $text-secondary;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: $text-primary;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.875rem;
+    max-width: 400px;
+    line-height: 1.5;
+  }
+}
+
+// Paginator
+.custom-paginator {
+  border-top: 1px solid $border-color;
+  background: $background-light;
+}
+
+// Responsive Design
+@media (max-width: 1024px) {
+  .header-content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+
+    .header-actions {
+      align-self: flex-end;
+    }
+  }
+
+  .search-section {
+    flex-direction: column;
+    align-items: stretch;
+
+    .search-field {
+      min-width: 100%;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .courses-container {
+    padding: 16px;
+  }
+
+  .course-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .card-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .table-wrapper {
+    padding: 0 16px 16px 16px;
+  }
+
+  .courses-table {
+    font-size: 0.875rem;
+
+    .table-header-row th,
+    .table-row td {
+      padding: 12px 8px;
+    }
+
+    .actions-cell .action-buttons {
+      flex-direction: column;
+      gap: 4px;
+    }
+  }
+}
+
+// Dark mode support
+@media (prefers-color-scheme: dark) {
+  .courses-container {
+    background: #0f172a;
+  }
+
+  .content-card,
+  .stat-card {
+    background: #1e293b;
+    border-color: #334155;
+  }
+
+  .page-title {
+    background: linear-gradient(135deg, #60a5fa, #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .page-subtitle {
+    color: #94a3b8;
+  }
+
+  .courses-table {
+    .table-header-row {
+      background: linear-gradient(135deg, #1e293b, #334155);
+    }
+
+    .table-row:hover {
+      background-color: #334155;
+    }
+  }
 }

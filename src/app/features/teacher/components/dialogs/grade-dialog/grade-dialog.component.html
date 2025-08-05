@@ -1,48 +1,49 @@
 <!-- Đường dẫn: src/app/features/teacher/components/dialogs/grade-dialog/grade-dialog.component.html -->
 
-<h1 mat-dialog-title>Update Grades for {{ data.gradeData.studentName }}</h1>
-
-<div mat-dialog-content [formGroup]="gradeForm">
+<div class.dialog-header>
+    <h1 mat-dialog-title>
+      <mat-icon>edit_note</mat-icon>
+      <span>Update Grades for {{ data.gradeData.studentName }}</span>
+    </h1>
+  </div>
+  
+  <div mat-dialog-content [formGroup]="gradeForm">
     <div class="loading-overlay" *ngIf="isLoading">
-        <mat-spinner diameter="50"></mat-spinner>
+      <mat-spinner diameter="50"></mat-spinner>
     </div>
-
-    <mat-form-field appearance="outline">
-        <mat-label>Midterm Score</mat-label>
-        <input matInput type="number" formControlName="midterm" min="0" max="100">
-        <mat-error *ngIf="gradeForm.get('midterm')?.hasError('min') || gradeForm.get('midterm')?.hasError('max')">
-            Score must be between 0 and 100.
-        </mat-error>
-    </mat-form-field>
-
-    <mat-form-field appearance="outline">
-        <mat-label>Final Score</mat-label>
+  
+    <!-- Bố cục lưới cho các điểm thành phần -->
+    <div class="grade-grid">
+      <mat-form-field appearance="outline">
+        <mat-label>Midterm (30%)</mat-label>
+        <input matInput type="number" formControlName="midterm" min="0" max="100" cdkFocusInitial>
+        <mat-error *ngIf="gradeForm.get('midterm')?.invalid">Invalid score</mat-error>
+      </mat-form-field>
+  
+      <mat-form-field appearance="outline">
+        <mat-label>Final (50%)</mat-label>
         <input matInput type="number" formControlName="final" min="0" max="100">
-        <mat-error *ngIf="gradeForm.get('final')?.hasError('min') || gradeForm.get('final')?.hasError('max')">
-            Score must be between 0 and 100.
-        </mat-error>
-    </mat-form-field>
-
-    <mat-form-field appearance="outline">
-        <mat-label>Other Score</mat-label>
+        <mat-error *ngIf="gradeForm.get('final')?.invalid">Invalid score</mat-error>
+      </mat-form-field>
+  
+      <mat-form-field appearance="outline">
+        <mat-label>Other (20%)</mat-label>
         <input matInput type="number" formControlName="other" min="0" max="100">
-        <mat-error *ngIf="gradeForm.get('other')?.hasError('min') || gradeForm.get('other')?.hasError('max')">
-            Score must be between 0 and 100.
-        </mat-error>
+        <mat-error *ngIf="gradeForm.get('other')?.invalid">Invalid score</mat-error>
+      </mat-form-field>
+    </div>
+  
+    <!-- Điểm tổng, chỉ đọc -->
+    <mat-form-field appearance="outline" class="total-score-field">
+      <mat-label>Total Score (Calculated)</mat-label>
+      <input matInput type="number" formControlName="total" readonly>
     </mat-form-field>
-
-    <mat-form-field appearance="outline">
-        <mat-label>Total Score</mat-label>
-        <input matInput type="number" formControlName="total" min="0" max="100">
-        <mat-error *ngIf="gradeForm.get('total')?.hasError('min') || gradeForm.get('total')?.hasError('max')">
-            Score must be between 0 and 100.
-        </mat-error>
-    </mat-form-field>
-</div>
-
-<div mat-dialog-actions align="end">
+  </div>
+  
+  <div mat-dialog-actions align="end">
     <button mat-button (click)="onCancel()" [disabled]="isLoading">Cancel</button>
     <button mat-raised-button color="primary" (click)="onSave()" [disabled]="gradeForm.invalid || isLoading">
-    {{ isLoading ? 'Saving...' : 'Save' }}
-  </button>
-</div>
+      <mat-icon>save</mat-icon>
+      <span>{{ isLoading ? 'Saving...' : 'Save Changes' }}</span>
+    </button>
+  </div>

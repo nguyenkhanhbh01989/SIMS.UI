@@ -86,6 +86,16 @@ export class ProfileEditComponent implements OnInit {
       });
   }
 
+  goBack(): void {
+    // Navigate back to the previous page or dashboard
+    const currentUser = this.authService.currentUserValue;
+    if (currentUser) {
+      this.authService.redirectToDashboard(currentUser.role);
+    } else {
+      this.router.navigate(['/login']);
+    }
+  }
+
   private showNotification(message: string, panelClass: 'success' | 'error'): void {
     this.snackBar.open(message, 'Close', {
       duration: 3000,

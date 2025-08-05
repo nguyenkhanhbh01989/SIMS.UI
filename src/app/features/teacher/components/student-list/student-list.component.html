@@ -1,7 +1,12 @@
 <!-- Đường dẫn: src/app/features/teacher/components/student-list/student-list.component.html -->
 
-<div class="list-container">
+<div class.list-container>
     <div class="toolbar">
+        <div class="toolbar-title">
+            <h2>Student Roster</h2>
+            <p>List of all students enrolled in this course.</p>
+        </div>
+        <span class="spacer"></span>
         <mat-form-field appearance="outline" class="search-filter">
             <mat-label>Search Student</mat-label>
             <input matInput (keyup)="applyFilter($event)" placeholder="Enter name or email">
@@ -19,6 +24,16 @@
     <div class="table-container mat-elevation-z8" [hidden]="isLoading">
         <table mat-table [dataSource]="dataSource" matSort>
 
+            <!-- **CẢI TIẾN UI:** Cột Avatar -->
+            <ng-container matColumnDef="avatar">
+                <th mat-header-cell *matHeaderCellDef></th>
+                <td mat-cell *matCellDef="let row">
+                    <div class="student-avatar" matTooltip="{{ row.fullName }}">
+                        {{ getAvatarText(row.fullName) }}
+                    </div>
+                </td>
+            </ng-container>
+
             <!-- Student ID Column -->
             <ng-container matColumnDef="studentId">
                 <th mat-header-cell *matHeaderCellDef mat-sort-header> Student ID </th>
@@ -28,7 +43,7 @@
             <!-- Full Name Column -->
             <ng-container matColumnDef="fullName">
                 <th mat-header-cell *matHeaderCellDef mat-sort-header> Full Name </th>
-                <td mat-cell *matCellDef="let row"> {{row.fullName}} </td>
+                <td mat-cell *matCellDef="let row" class="student-name-cell"> {{row.fullName}} </td>
             </ng-container>
 
             <!-- Email Column -->
@@ -39,16 +54,21 @@
 
             <!-- Enrolled At Column -->
             <ng-container matColumnDef="enrolledAt">
-                <th mat-header-cell *matHeaderCellDef mat-sort-header> Enrolled At </th>
-                <td mat-cell *matCellDef="let row"> {{row.enrolledAt | date:'medium'}} </td>
+                <th mat-header-cell *matHeaderCellDef mat-sort-header> Enrolled On </th>
+                <td mat-cell *matCellDef="let row" class="enrolled-at-cell"> {{row.enrolledAt | date:'longDate'}} </td>
             </ng-container>
 
-            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+            <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="student-row"></tr>
 
+            <!-- **CẢI TIẾN UX:** Thông báo khi bảng trống -->
             <tr class="mat-row" *matNoDataRow>
                 <td class="mat-cell" [attr.colspan]="displayedColumns.length">
-                    No students are enrolled in this course.
+                    <div class="no-data-placeholder">
+                        <mat-icon>people_outline</mat-icon>
+                        <span>No students are enrolled in this course yet.</span>
+                        <p>Use the "Enrollment Management" page to add students.</p>
+                    </div>
                 </td>
             </tr>
         </table>

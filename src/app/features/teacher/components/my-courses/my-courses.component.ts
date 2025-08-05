@@ -6,6 +6,7 @@ import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { TeacherService, TeacherCourse } from '../../services/teacher.service';
+import { finalize } from 'rxjs/operators';
 
 @Component({
   selector: 'app-my-courses',
@@ -38,16 +39,19 @@ export class MyCoursesComponent implements OnInit, AfterViewInit {
 
   loadCourses(): void {
     this.isLoading = true;
-    this.teacherService.getMyCourses().subscribe({
-      next: (data) => {
-        this.dataSource.data = data;
-        this.isLoading = false;
-      },
-      error: (err) => {
-        this.isLoading = false;
-        this.showNotification('Error loading courses', 'error');
-      }
-    });
+    this.teacherService.getMyCourses()
+      .pipe(
+        // **CẢI TIẾN UX:** Đảm bảo spinner luôn tắt sau khi API hoàn thành
+        finalize(() => this.isLoading = false)
+      )
+      .subscribe({
+        next: (data) => {
+          this.dataSource.data = data;
+        },
+        error: (err) => {
+          this.showNotification('Error loading courses', 'error');
+        }
+      });
   }
 
   applyFilter(event: Event): void {
@@ -58,7 +62,7 @@ export class MyCoursesComponent implements OnInit, AfterViewInit {
   private showNotification(message: string, panelClass: 'success' | 'error'): void {
     this.snackBar.open(message, 'Close', {
       duration: 3000,
-      panelClass: [panelClass]
+      panelClass: [panelClass, 'custom-snackbar']
     });
   }
 }

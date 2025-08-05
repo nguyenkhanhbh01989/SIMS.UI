@@ -1,16 +1,20 @@
 <!-- Đường dẫn: src/app/features/admin/components/schedule-management/schedule-management.component.html -->
 
 <div class="management-container">
-    <div class="header">
-        <h1>Schedule Management</h1>
-        <button mat-raised-button color="primary" (click)="openScheduleDialog()">
+    <div class="toolbar">
+        <div class="toolbar-title">
+            <h1>Schedule Management</h1>
+            <p>Create, view, and manage all class schedules in the system.</p>
+        </div>
+        <span class="spacer"></span>
+        <button mat-flat-button color="primary" (click)="openScheduleDialog()">
       <mat-icon>add_alarm</mat-icon>
-      Add Schedule
+      <span>Add Schedule</span>
     </button>
     </div>
 
     <mat-form-field appearance="outline" class="filter-field">
-        <mat-label>Filter Schedules</mat-label>
+        <mat-label>Search Schedules</mat-label>
         <input matInput (keyup)="applyFilter($event)" placeholder="Search by course, teacher, location...">
         <mat-icon matSuffix>search</mat-icon>
     </mat-form-field>
@@ -22,45 +26,51 @@
     <div class="table-container mat-elevation-z8" [hidden]="isLoading">
         <table mat-table [dataSource]="dataSource" matSort>
 
-            <!-- ID Column -->
-            <ng-container matColumnDef="id">
-                <th mat-header-cell *matHeaderCellDef mat-sort-header> ID </th>
-                <td mat-cell *matCellDef="let row"> {{row.id}} </td>
-            </ng-container>
-
-            <!-- Course Name Column -->
-            <ng-container matColumnDef="courseName">
-                <th mat-header-cell *matHeaderCellDef mat-sort-header> Course </th>
-                <td mat-cell *matCellDef="let row"> {{row.courseName}} </td>
-            </ng-container>
-
-            <!-- Teacher Name Column -->
-            <ng-container matColumnDef="teacherName">
-                <th mat-header-cell *matHeaderCellDef mat-sort-header> Teacher </th>
-                <td mat-cell *matCellDef="let row"> {{row.teacherName}} </td>
+            <!-- Cột Class Info (Gộp Course và Teacher) -->
+            <ng-container matColumnDef="classInfo">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header="classInfo"> Class Info </th>
+                <td mat-cell *matCellDef="let row">
+                    <div class="class-info-cell">
+                        <span class="course-name">{{ row.courseName }}</span>
+                        <span class="teacher-name">{{ row.teacherName }}</span>
+                    </div>
+                </td>
             </ng-container>
 
             <!-- Day Of Week Column -->
             <ng-container matColumnDef="dayOfWeek">
                 <th mat-header-cell *matHeaderCellDef mat-sort-header> Day </th>
-                <td mat-cell *matCellDef="let row"> {{row.dayOfWeek}} </td>
+                <td mat-cell *matCellDef="let row">
+                    <mat-chip-listbox>
+                        <mat-chip class="day-chip">{{ row.dayOfWeek }}</mat-chip>
+                    </mat-chip-listbox>
+                </td>
             </ng-container>
 
             <!-- Time Column -->
             <ng-container matColumnDef="time">
                 <th mat-header-cell *matHeaderCellDef> Time </th>
-                <td mat-cell *matCellDef="let row"> {{row.startTime}} - {{row.endTime}} </td>
+                <td mat-cell *matCellDef="let row">
+                    <mat-chip-listbox>
+                        <mat-chip class="time-chip">{{ row.startTime | slice:0:5 }} - {{ row.endTime | slice:0:5 }}</mat-chip>
+                    </mat-chip-listbox>
+                </td>
             </ng-container>
 
             <!-- Location Column -->
             <ng-container matColumnDef="location">
                 <th mat-header-cell *matHeaderCellDef mat-sort-header> Location </th>
-                <td mat-cell *matCellDef="let row"> {{row.location}} </td>
+                <td mat-cell *matCellDef="let row">
+                    <div class="location-cell">
+                        <mat-icon>location_on</mat-icon>
+                        <span>{{ row.location }}</span>
+                    </div>
+                </td>
             </ng-container>
 
             <!-- Actions Column -->
             <ng-container matColumnDef="actions">
-                <th mat-header-cell *matHeaderCellDef> Actions </th>
+                <th mat-header-cell *matHeaderCellDef class="actions-header"> Actions </th>
                 <td mat-cell *matCellDef="let row">
                     <button mat-icon-button color="primary" (click)="openScheduleDialog(row)" matTooltip="Edit Schedule">
             <mat-icon>edit_calendar</mat-icon>
@@ -71,11 +81,17 @@
                 </td>
             </ng-container>
 
-            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+            <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="schedule-row"></tr>
 
             <tr class="mat-row" *matNoDataRow>
-                <td class="mat-cell" [attr.colspan]="displayedColumns.length">No schedules found.</td>
+                <td class="mat-cell" [attr.colspan]="displayedColumns.length">
+                    <div class="no-data-placeholder">
+                        <mat-icon>calendar_today</mat-icon>
+                        <span>No schedules have been created yet.</span>
+                        <p>Click "Add Schedule" to create the first one.</p>
+                    </div>
+                </td>
             </tr>
         </table>
 

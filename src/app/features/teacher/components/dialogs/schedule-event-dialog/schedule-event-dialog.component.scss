@@ -1,0 +1,48 @@
+// Đường dẫn: src/app/features/teacher/components/dialogs/schedule-event-dialog/schedule-event-dialog.component.scss
+.dialog-header {
+    padding: 20px 24px;
+    margin: -24px -24px 20px -24px; // Mở rộng ra ngoài padding mặc định của dialog
+    color: white;
+    [mat-dialog-title] {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0;
+    }
+}
+
+[mat-dialog-content] {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.info-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    mat-icon {
+        color: rgba(0, 0, 0, 0.54);
+    }
+}
+
+.info-text {
+    display: flex;
+    flex-direction: column;
+    .label {
+        font-size: 0.8em;
+        color: rgba(0, 0, 0, 0.54);
+    }
+    .value {
+        font-size: 1em;
+        font-weight: 500;
+    }
+}
+
+[mat-dialog-actions] {
+    button {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+}

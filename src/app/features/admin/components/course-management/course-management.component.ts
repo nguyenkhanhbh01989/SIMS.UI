@@ -8,8 +8,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { AdminService, Course } from '../../services/admin.service';
 import { CourseDialogComponent } from '../dialogs/course-dialog/course-dialog.component';
-// Import một component dialog xác nhận chung (sẽ tạo sau)
-// import { ConfirmDialogComponent } from 'src/app/shared/components/confirm-dialog/confirm-dialog.component';
+import { finalize } from 'rxjs/operators';
 
 @Component({
   selector: 'app-course-management',
@@ -18,9 +17,10 @@ import { CourseDialogComponent } from '../dialogs/course-dialog/course-dialog.co
   styleUrls: ['./course-management.component.scss']
 })
 export class CourseManagementComponent implements OnInit, AfterViewInit {
-  // **THAY ĐỔI:** Cập nhật các cột để khớp với API mới
-  displayedColumns: string[] = ['id', 'name', 'semester', 'teacherName', 'createdAt', 'actions'];
+  // **CẢI TIẾN UI:** Cập nhật lại các cột
+  displayedColumns: string[] = ['courseInfo', 'semester', 'teacherName', 'duration', 'actions'];
   dataSource = new MatTableDataSource<Course>();
+  isLoading = true;
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
@@ -38,19 +38,29 @@ export class CourseManagementComponent implements OnInit, AfterViewInit {
   ngAfterViewInit(): void {
     this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;
+    // Tùy chỉnh cách sort cho cột tổng hợp
+    this.dataSource.sortingDataAccessor = (item, property) => {
+      switch (property) {
+        case 'courseInfo': return item.name;
+        default: return (item as any)[property];
+      }
+    };
   }
 
-  // Tải danh sách môn học
   loadCourses(): void {
-    this.adminService.getCourses().subscribe({
-      next: (data) => {
-        this.dataSource.data = data;
-      },
-      error: (err) => this.showNotification('Error loading courses', 'error')
-    });
+    this.isLoading = true;
+    this.adminService.getCourses()
+      .pipe(
+        finalize(() => this.isLoading = false)
+      )
+      .subscribe({
+        next: (data) => {
+          this.dataSource.data = data;
+        },
+        error: (err) => this.showNotification('Error loading courses', 'error')
+      });
   }
 
-  // Áp dụng bộ lọc tìm kiếm phía client
   applyFilter(event: Event): void {
     const filterValue = (event.target as HTMLInputElement).value;
     this.dataSource.filter = filterValue.trim().toLowerCase();
@@ -60,12 +70,12 @@ export class CourseManagementComponent implements OnInit, AfterViewInit {
     }
   }
 
-  // Mở dialog để thêm hoặc chỉnh sửa môn học
   openCourseDialog(course?: Course): void {
     const dialogRef = this.dialog.open(CourseDialogComponent, {
-      width: '450px',
-      data: course ? { courseId: course.id } : null, // Chỉ truyền courseId nếu là chế độ sửa
-      disableClose: true
+      width: '500px',
+      data: course ? { courseId: course.id } : null,
+      disableClose: true,
+      panelClass: 'custom-dialog-container'
     });
 
     dialogRef.afterClosed().subscribe(result => {
@@ -75,9 +85,9 @@ export class CourseManagementComponent implements OnInit, AfterViewInit {
     });
   }
 
-  // Xóa một môn học (sử dụng confirm đơn giản)
+  // **ĐÃ SỬA LẠI:** Sử dụng confirm() của trình duyệt
   deleteCourse(course: Course): void {
-    const confirmation = confirm(`Are you sure you want to delete the course "${course.name}"?`);
+    const confirmation = confirm(`Are you sure you want to delete the course "${course.name}"? This will also remove all related schedules and enrollments.`);
     
     if (confirmation) {
       this.adminService.deleteCourse(course.id).subscribe({
@@ -90,11 +100,10 @@ export class CourseManagementComponent implements OnInit, AfterViewInit {
     }
   }
 
-  // Hiển thị thông báo
   private showNotification(message: string, panelClass: 'success' | 'error'): void {
     this.snackBar.open(message, 'Close', {
       duration: 3000,
-      panelClass: [panelClass]
+      panelClass: [panelClass, 'custom-snackbar']
     });
   }
 }

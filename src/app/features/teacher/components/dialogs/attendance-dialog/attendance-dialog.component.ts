@@ -68,6 +68,19 @@ export class AttendanceDialogComponent implements OnInit {
     });
   }
 
+  // Helper methods for statistics
+  getPresentCount(): number {
+    return this.attendanceControls.controls.filter(control => 
+      control.get('isPresent')?.value === true
+    ).length;
+  }
+
+  getAbsentCount(): number {
+    return this.attendanceControls.controls.filter(control => 
+      control.get('isPresent')?.value === false
+    ).length;
+  }
+
   onSave(): void {
     if (this.attendanceForm.invalid || this.isLoading) {
       return;

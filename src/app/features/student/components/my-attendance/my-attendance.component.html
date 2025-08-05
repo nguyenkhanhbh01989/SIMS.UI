@@ -1,53 +1,113 @@
 <!-- Đường dẫn: src/app/features/student/components/my-attendance/my-attendance.component.html -->
 
 <div class="attendance-container">
-    <div class="header">
-        <a mat-flat-button routerLink="/student/my-courses" class="back-button">
-            <mat-icon>arrow_back</mat-icon>
-            <span>Back to My Courses</span>
-        </a>
-        <h1>My Attendance History</h1>
+    <!-- Header Section -->
+    <div class="page-header">
+        <div class="header-content">
+            <button mat-icon-button routerLink="/student/my-courses" class="back-button" matTooltip="Back to My Courses">
+                <mat-icon>arrow_back</mat-icon>
+            </button>
+            <div class="header-text">
+                <h1 class="page-title">Attendance History</h1>
+                <p class="page-subtitle">Track your class attendance and participation</p>
+            </div>
+        </div>
     </div>
 
-    <div *ngIf="isLoading" class="loading-shade">
-        <mat-spinner></mat-spinner>
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="loading-container">
+        <div class="loading-content">
+            <mat-spinner diameter="48"></mat-spinner>
+            <p class="loading-text">Loading attendance records...</p>
+        </div>
     </div>
 
-    <div class="table-container mat-elevation-z8" [hidden]="isLoading">
-        <table mat-table [dataSource]="dataSource" matSort>
+    <!-- Main Content -->
+    <div class="main-content" [hidden]="isLoading">
+        <div class="content-card">
+            <div class="card-header">
+                <h2 class="card-title">Attendance Records</h2>
+                <div class="card-actions">
+                    <mat-form-field appearance="outline" class="filter-field">
+                        <mat-label>Filter records</mat-label>
+                        <input matInput placeholder="Search by date or status">
+                        <mat-icon matSuffix>search</mat-icon>
+                    </mat-form-field>
+                </div>
+            </div>
 
-            <!-- Session Date Column -->
-            <ng-container matColumnDef="attendanceDate">
-                <th mat-header-cell *matHeaderCellDef mat-sort-header> Session Date </th>
-                <td mat-cell *matCellDef="let element"> {{element.attendanceDate | date:'fullDate'}} </td>
-            </ng-container>
+            <div class="table-wrapper">
+                <table mat-table [dataSource]="dataSource" matSort class="attendance-table">
+                    <!-- Session Date Column -->
+                    <ng-container matColumnDef="attendanceDate">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header class="date-header">
+                            <div class="header-content">
+                                <mat-icon>event</mat-icon>
+                                <span>Session Date</span>
+                            </div>
+                        </th>
+                        <td mat-cell *matCellDef="let element" class="date-cell">
+                            <div class="date-content">
+                                <div class="date-main">{{element.attendanceDate | date:'MMM dd'}}</div>
+                                <div class="date-sub">{{element.attendanceDate | date:'yyyy'}}</div>
+                            </div>
+                        </td>
+                    </ng-container>
 
-            <!-- Status Column -->
-            <ng-container matColumnDef="status">
-                <th mat-header-cell *matHeaderCellDef mat-sort-header> Status </th>
-                <td mat-cell *matCellDef="let element">
-                    <span class="status" [ngClass]="element.status === 'Present' ? 'status-present' : 'status-absent'">
-            {{element.status}}
-          </span>
-                </td>
-            </ng-container>
+                    <!-- Status Column -->
+                    <ng-container matColumnDef="status">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header class="status-header">
+                            <div class="header-content">
+                                <mat-icon>how_to_reg</mat-icon>
+                                <span>Status</span>
+                            </div>
+                        </th>
+                        <td mat-cell *matCellDef="let element" class="status-cell">
+                            <div class="status-badge" [ngClass]="element.status === 'Present' ? 'status-present' : 'status-absent'">
+                                <mat-icon class="status-icon">
+                                    {{element.status === 'Present' ? 'check_circle' : 'cancel'}}
+                                </mat-icon>
+                                <span class="status-text">{{element.status}}</span>
+                            </div>
+                        </td>
+                    </ng-container>
 
-            <!-- Note Column -->
-            <ng-container matColumnDef="note">
-                <th mat-header-cell *matHeaderCellDef> Note </th>
-                <td mat-cell *matCellDef="let element"> {{element.note || '-'}} </td>
-            </ng-container>
+                    <!-- Note Column -->
+                    <ng-container matColumnDef="note">
+                        <th mat-header-cell *matHeaderCellDef class="note-header">
+                            <div class="header-content">
+                                <mat-icon>note</mat-icon>
+                                <span>Note</span>
+                            </div>
+                        </th>
+                        <td mat-cell *matCellDef="let element" class="note-cell">
+                            <div class="note-content" [class.has-note]="element.note">
+                                {{element.note || 'No note'}}
+                            </div>
+                        </td>
+                    </ng-container>
 
-            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns" class="table-header-row"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="table-row"></tr>
 
-            <tr class="mat-row" *matNoDataRow>
-                <td class="mat-cell" [attr.colspan]="displayedColumns.length">
-                    No attendance records found for you in this course.
-                </td>
-            </tr>
-        </table>
+                    <!-- No Data Row -->
+                    <tr class="no-data-row" *matNoDataRow>
+                        <td colspan="3">
+                            <div class="no-data-content">
+                                <mat-icon class="no-data-icon">event_busy</mat-icon>
+                                <h3>No attendance records found</h3>
+                                <p>You don't have any attendance records for this course yet.</p>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
 
-        <mat-paginator [pageSizeOptions]="[10, 25, 50]" showFirstLastButtons></mat-paginator>
+            <mat-paginator 
+                [pageSizeOptions]="[10, 25, 50]" 
+                showFirstLastButtons
+                class="custom-paginator">
+            </mat-paginator>
+        </div>
     </div>
 </div>

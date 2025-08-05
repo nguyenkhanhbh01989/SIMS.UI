@@ -1,59 +1,442 @@
 // Đường dẫn: src/app/features/profile-edit/profile-edit.component.scss
+
+// Variables
+$primary-color: #2563eb;
+$primary-light: #3b82f6;
+$success-color: #10b981;
+$warning-color: #f59e0b;
+$danger-color: #ef4444;
+$background-light: #f8fafc;
+$background-card: #ffffff;
+$text-primary: #1e293b;
+$text-secondary: #64748b;
+$border-color: #e2e8f0;
+$shadow-light: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+$shadow-medium: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+$shadow-heavy: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+
 .profile-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, $background-light 0%, #f1f5f9 100%);
+  padding: 24px;
+}
+
+.profile-card {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  background: $background-card;
+  border-radius: 20px;
+  box-shadow: $shadow-heavy;
+  overflow: hidden;
+  border: 1px solid $border-color;
+}
+
+// Header Section
+.profile-header {
+  background: linear-gradient(135deg, $primary-color, $primary-light);
+  color: white;
+  padding: 32px;
+  text-align: center;
+
+  .header-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
     display: flex;
-    justify-content: center;
     align-items: center;
-    min-height: 100vh;
-    background-color: #f5f5f5;
-    padding: 24px;
-}
+    justify-content: center;
+    margin: 0 auto 16px;
 
-.profile-form {
-    position: relative; // Cần cho loading-overlay
-    width: 100%;
-    max-width: 500px;
-    padding: 32px;
-    border-radius: 8px;
-    background-color: white;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-}
-
-.form-header {
-    text-align: center;
-    margin-bottom: 24px;
-    h2 {
-        margin: 0 0 8px 0;
-        font-size: 24px;
+    mat-icon {
+      font-size: 32px;
+      width: 32px;
+      height: 32px;
+      color: white;
     }
-    p {
-        margin: 0;
-        color: rgba(0, 0, 0, 0.6);
+  }
+
+  .header-content {
+    .header-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      line-height: 1.2;
     }
+
+    .header-subtitle {
+      font-size: 1rem;
+      margin: 0;
+      opacity: 0.9;
+      font-weight: 400;
+    }
+  }
 }
 
-.form-content {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.save-button {
-    width: 100%;
-    height: 48px;
-    margin-top: 24px;
-    font-size: 16px;
-}
-
+// Loading Overlay
 .loading-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: rgba(255, 255, 255, 0.7);
-    z-index: 10;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(4px);
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 20px;
+
+  .loading-content {
+    text-align: center;
+
+    .loading-text {
+      margin-top: 16px;
+      color: $text-secondary;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+  }
+}
+
+// Profile Form
+.profile-form {
+  padding: 32px;
+}
+
+.form-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.form-section {
+  .section-header {
     display: flex;
-    justify-content: center;
     align-items: center;
-    border-radius: 8px;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid $border-color;
+
+    .section-icon {
+      color: $primary-color;
+      font-size: 24px;
+      width: 24px;
+      height: 24px;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: $text-primary;
+      margin: 0;
+    }
+  }
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+
+  .form-field {
+    &.full-width {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+// Form Field Styling
+::ng-deep {
+  .mat-form-field {
+    .mat-form-field-wrapper {
+      .mat-form-field-flex {
+        background: $background-light;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+
+        &:hover {
+          background: #f1f5f9;
+        }
+
+        &.mat-focused {
+          background: white;
+          box-shadow: 0 0 0 2px $primary-color;
+        }
+      }
+
+      .mat-form-field-underline {
+        display: none;
+      }
+    }
+
+    .mat-form-field-label {
+      color: $text-secondary;
+      font-weight: 500;
+    }
+
+    .mat-form-field-suffix {
+      .mat-icon {
+        color: $primary-color;
+      }
+    }
+
+    .mat-error {
+      color: $danger-color;
+      font-size: 0.75rem;
+      margin-top: 4px;
+    }
+  }
+
+  .mat-select {
+    .mat-select-value {
+      color: $text-primary;
+    }
+
+    .mat-select-arrow {
+      color: $primary-color;
+    }
+  }
+
+  .mat-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+
+    mat-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+      color: $primary-color;
+    }
+
+    span {
+      font-weight: 500;
+    }
+  }
+
+  .mat-datepicker-toggle {
+    color: $primary-color;
+  }
+}
+
+// Action Buttons
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid $border-color;
+
+  .cancel-btn {
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-weight: 600;
+    color: $text-secondary;
+    border: 2px solid $border-color;
+    transition: all 0.3s ease;
+
+    &:hover {
+      border-color: $primary-color;
+      color: $primary-color;
+      background: rgba(37, 99, 235, 0.05);
+    }
+
+    mat-icon {
+      margin-right: 8px;
+    }
+  }
+
+  .save-btn {
+    border-radius: 12px;
+    padding: 12px 32px;
+    font-weight: 600;
+    font-size: 1rem;
+    min-width: 140px;
+    transition: all 0.3s ease;
+
+    &:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: $shadow-medium;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    mat-icon {
+      margin-right: 8px;
+    }
+
+    mat-spinner {
+      margin-right: 8px;
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .profile-container {
+    padding: 16px;
+  }
+
+  .profile-card {
+    border-radius: 16px;
+  }
+
+  .profile-header {
+    padding: 24px 20px;
+
+    .header-icon {
+      width: 48px;
+      height: 48px;
+
+      mat-icon {
+        font-size: 24px;
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+    .header-content {
+      .header-title {
+        font-size: 1.5rem;
+      }
+
+      .header-subtitle {
+        font-size: 0.875rem;
+      }
+    }
+  }
+
+  .profile-form {
+    padding: 24px 20px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    gap: 12px;
+
+    .cancel-btn,
+    .save-btn {
+      width: 100%;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-header {
+    padding: 20px 16px;
+
+    .header-content {
+      .header-title {
+        font-size: 1.25rem;
+      }
+    }
+  }
+
+  .profile-form {
+    padding: 20px 16px;
+  }
+
+  .form-sections {
+    gap: 24px;
+  }
+}
+
+// Dark mode support
+@media (prefers-color-scheme: dark) {
+  .profile-container {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  }
+
+  .profile-card {
+    background: #1e293b;
+    border-color: #334155;
+  }
+
+  .profile-header {
+    background: linear-gradient(135deg, #1e40af, #3b82f6);
+  }
+
+  .form-section {
+    .section-header {
+      border-color: #334155;
+
+      .section-title {
+        color: #f1f5f9;
+      }
+    }
+  }
+
+  ::ng-deep {
+    .mat-form-field {
+      .mat-form-field-wrapper {
+        .mat-form-field-flex {
+          background: #334155;
+
+          &:hover {
+            background: #475569;
+          }
+
+          &.mat-focused {
+            background: #475569;
+          }
+        }
+      }
+
+      .mat-form-field-label {
+        color: #94a3b8;
+      }
+
+      input {
+        color: #f1f5f9;
+      }
+    }
+
+    .mat-select {
+      .mat-select-value {
+        color: #f1f5f9;
+      }
+    }
+
+    .mat-option {
+      background: #334155;
+      color: #f1f5f9;
+
+      &:hover {
+        background: #475569;
+      }
+    }
+  }
+
+  .form-actions {
+    border-color: #334155;
+
+    .cancel-btn {
+      color: #94a3b8;
+      border-color: #334155;
+
+      &:hover {
+        color: #60a5fa;
+        border-color: #60a5fa;
+        background: rgba(96, 165, 250, 0.1);
+      }
+    }
+  }
 }

@@ -1,56 +1,95 @@
 // Đường dẫn: src/app/features/teacher/components/my-schedule/my-schedule.component.scss
+
+//@import 'angular-calendar/css/angular-calendar.css';
+
 .schedule-container {
-    padding: 24px;
-    // Đặt chiều cao để lịch hiển thị đẹp hơn
-    height: calc(100vh - 64px - 48px); // 100% chiều cao - chiều cao toolbar - padding
-    display: flex;
-    flex-direction: column;
+  padding: 24px;
+  height: calc(100vh - 64px - 48px);
+  display: flex;
+  flex-direction: column;
 }
 
 .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap; // Cho phép xuống dòng trên màn hình nhỏ
+  gap: 16px;
 }
 
 .calendar-nav {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    .view-date-title {
-        margin: 0;
-        font-size: 1.5em;
-    }
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  .view-date-title {
+    margin: 0;
+    font-size: 1.5em;
+    font-weight: 400;
+  }
 }
 
 .view-switch {
-    .mat-mdc-stroked-button {
-        border-radius: 0;
-        &:first-child {
-            border-top-left-radius: 4px;
-            border-bottom-left-radius: 4px;
-        }
-        &:last-child {
-            border-top-right-radius: 4px;
-            border-bottom-right-radius: 4px;
-        }
+  .mat-mdc-stroked-button {
+    border-radius: 0;
+    border-color: #e0e0e0;
+    &:first-child {
+      border-top-left-radius: 4px;
+      border-bottom-left-radius: 4px;
     }
-    .active {
-        background-color: #3f51b5;
-        color: white;
+    &:last-child {
+      border-top-right-radius: 4px;
+      border-bottom-right-radius: 4px;
     }
+  }
+  .active {
+    background-color: #3f51b5;
+    color: white;
+    border-color: #3f51b5;
+  }
 }
 
 .loading-shade {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-grow: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-grow: 1;
 }
 
-// Cho phép lịch co giãn
-[ngSwitch] {
-    flex-grow: 1;
-    overflow-y: auto;
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  text-align: center;
+  color: #9e9e9e;
+  border: 2px dashed #e0e0e0;
+  border-radius: 8px;
+  flex-grow: 1;
+
+  mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+  }
+
+  span {
+    font-size: 1.1em;
+    font-weight: 500;
+  }
+
+  p {
+    margin-top: 8px;
+    font-size: 0.9em;
+  }
+}
+
+.calendar-wrapper {
+  flex-grow: 1;
+  overflow-y: auto;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
 }

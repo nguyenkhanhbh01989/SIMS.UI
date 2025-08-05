@@ -1,57 +1,126 @@
 <!-- Đường dẫn: src/app/features/profile-edit/profile-edit.component.html -->
 
 <div class="profile-container">
-    <form [formGroup]="profileForm" (ngSubmit)="onSubmit()" class="profile-form">
-        <div class="form-header">
-            <h2>Update Your Profile</h2>
-            <p>Please complete your information to continue.</p>
+    <div class="profile-card">
+        <!-- Header Section -->
+        <div class="profile-header">
+            <div class="header-icon">
+                <mat-icon>person</mat-icon>
+            </div>
+            <div class="header-content">
+                <h1 class="header-title">Update Your Profile</h1>
+                <p class="header-subtitle">Complete your information to continue using SIMS</p>
+            </div>
         </div>
 
-        <!-- Spinner hiển thị khi đang lưu -->
+        <!-- Loading Overlay -->
         <div class="loading-overlay" *ngIf="isLoading">
-            <mat-spinner diameter="50"></mat-spinner>
+            <div class="loading-content">
+                <mat-spinner diameter="48"></mat-spinner>
+                <p class="loading-text">Updating your profile...</p>
+            </div>
         </div>
 
-        <div class="form-content">
-            <mat-form-field appearance="outline">
-                <mat-label>Full Name</mat-label>
-                <input matInput formControlName="fullName" required cdkFocusInitial>
-                <mat-error *ngIf="profileForm.get('fullName')?.hasError('required')">Full Name is required</mat-error>
-            </mat-form-field>
+        <!-- Profile Form -->
+        <form [formGroup]="profileForm" (ngSubmit)="onSubmit()" class="profile-form">
+            <div class="form-sections">
+                <!-- Personal Information Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <mat-icon class="section-icon">person_outline</mat-icon>
+                        <h2 class="section-title">Personal Information</h2>
+                    </div>
+                    
+                    <div class="form-grid">
+                        <mat-form-field appearance="outline" class="form-field">
+                            <mat-label>Full Name</mat-label>
+                            <input matInput formControlName="fullName" required cdkFocusInitial placeholder="Enter your full name">
+                            <mat-icon matSuffix>person</mat-icon>
+                            <mat-error *ngIf="profileForm.get('fullName')?.hasError('required')">
+                                Full Name is required
+                            </mat-error>
+                        </mat-form-field>
 
-            <mat-form-field appearance="outline">
-                <mat-label>Gender</mat-label>
-                <mat-select formControlName="gender" required>
-                    <!-- **CẬP NHẬT:** Gửi giá trị boolean -->
-                    <mat-option [value]="true">Male</mat-option>
-                    <mat-option [value]="false">Female</mat-option>
-                </mat-select>
-                <mat-error *ngIf="profileForm.get('gender')?.hasError('required')">Gender is required</mat-error>
-            </mat-form-field>
+                        <mat-form-field appearance="outline" class="form-field">
+                            <mat-label>Gender</mat-label>
+                            <mat-select formControlName="gender" required>
+                                <mat-option [value]="true">
+                                    <mat-icon>male</mat-icon>
+                                    <span>Male</span>
+                                </mat-option>
+                                <mat-option [value]="false">
+                                    <mat-icon>female</mat-icon>
+                                    <span>Female</span>
+                                </mat-option>
+                            </mat-select>
+                            <mat-error *ngIf="profileForm.get('gender')?.hasError('required')">
+                                Gender is required
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
 
-            <mat-form-field appearance="outline">
-                <mat-label>Phone Number</mat-label>
-                <input matInput formControlName="phoneNumber" required>
-                <mat-error *ngIf="profileForm.get('phoneNumber')?.hasError('required')">Phone Number is required</mat-error>
-            </mat-form-field>
+                <!-- Contact Information Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <mat-icon class="section-icon">contact_phone</mat-icon>
+                        <h2 class="section-title">Contact Information</h2>
+                    </div>
+                    
+                    <div class="form-grid">
+                        <mat-form-field appearance="outline" class="form-field">
+                            <mat-label>Phone Number</mat-label>
+                            <input matInput formControlName="phoneNumber" required placeholder="Enter your phone number">
+                            <mat-icon matSuffix>phone</mat-icon>
+                            <mat-error *ngIf="profileForm.get('phoneNumber')?.hasError('required')">
+                                Phone Number is required
+                            </mat-error>
+                        </mat-form-field>
 
-            <mat-form-field appearance="outline">
-                <mat-label>Date of Birth</mat-label>
-                <input matInput [matDatepicker]="picker" formControlName="dateOfBirth" required>
-                <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
-                <mat-datepicker #picker></mat-datepicker>
-                <mat-error *ngIf="profileForm.get('dateOfBirth')?.hasError('required')">Date of Birth is required</mat-error>
-            </mat-form-field>
+                        <mat-form-field appearance="outline" class="form-field">
+                            <mat-label>Date of Birth</mat-label>
+                            <input matInput [matDatepicker]="picker" formControlName="dateOfBirth" required placeholder="Select your date of birth">
+                            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                            <mat-datepicker #picker></mat-datepicker>
+                            <mat-error *ngIf="profileForm.get('dateOfBirth')?.hasError('required')">
+                                Date of Birth is required
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                </div>
 
-            <!-- **CẬP NHẬT:** Thêm trường Department -->
-            <mat-form-field appearance="outline">
-                <mat-label>Department</mat-label>
-                <input matInput formControlName="department">
-            </mat-form-field>
-        </div>
+                <!-- Academic Information Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <mat-icon class="section-icon">school</mat-icon>
+                        <h2 class="section-title">Academic Information</h2>
+                    </div>
+                    
+                    <div class="form-grid">
+                        <mat-form-field appearance="outline" class="form-field full-width">
+                            <mat-label>Department</mat-label>
+                            <input matInput formControlName="department" placeholder="Enter your department">
+                            <mat-icon matSuffix>business</mat-icon>
+                        </mat-form-field>
+                    </div>
+                </div>
+            </div>
 
-        <button mat-raised-button color="primary" type="submit" [disabled]="profileForm.invalid || isLoading" class="save-button">
-      {{ isLoading ? 'Saving...' : 'Save Profile' }}
-    </button>
-    </form>
+            <!-- Action Buttons -->
+            <div class="form-actions">
+                <button mat-stroked-button type="button" class="cancel-btn" (click)="goBack()">
+                    <mat-icon>arrow_back</mat-icon>
+                    <span>Cancel</span>
+                </button>
+                
+                <button mat-raised-button color="primary" type="submit" 
+                        [disabled]="profileForm.invalid || isLoading" 
+                        class="save-btn">
+                    <mat-icon *ngIf="!isLoading">save</mat-icon>
+                    <mat-spinner diameter="20" *ngIf="isLoading"></mat-spinner>
+                    <span>{{ isLoading ? 'Saving...' : 'Save Profile' }}</span>
+                </button>
+            </div>
+        </form>
+    </div>
 </div>

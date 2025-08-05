@@ -9,6 +9,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { TeacherService, StudentGrade } from '../../services/teacher.service';
 import { GradeDialogComponent } from '../dialogs/grade-dialog/grade-dialog.component';
+import { finalize } from 'rxjs/operators';
 
 @Component({
   selector: 'app-grade-management',
@@ -51,16 +52,19 @@ export class GradeManagementComponent implements OnInit, AfterViewInit {
 
   loadGrades(): void {
     this.isLoading = true;
-    this.teacherService.getGradesByCourse(this.courseId).subscribe({
-      next: (data) => {
-        this.dataSource.data = data;
-        this.isLoading = false;
-      },
-      error: (err) => {
-        this.isLoading = false;
-        this.showNotification('Error loading grades', 'error');
-      }
-    });
+    this.teacherService.getGradesByCourse(this.courseId)
+      .pipe(
+        // **CẢI TIẾN UX:** Sử dụng finalize để đảm bảo spinner luôn tắt
+        finalize(() => this.isLoading = false)
+      )
+      .subscribe({
+        next: (data) => {
+          this.dataSource.data = data;
+        },
+        error: (err) => {
+          this.showNotification('Error loading grades', 'error');
+        }
+      });
   }
 
   applyFilter(event: Event): void {
@@ -68,20 +72,20 @@ export class GradeManagementComponent implements OnInit, AfterViewInit {
     this.dataSource.filter = filterValue.trim().toLowerCase();
   }
 
-  // Mở dialog để sửa điểm
   openGradeDialog(gradeData: StudentGrade): void {
     const dialogRef = this.dialog.open(GradeDialogComponent, {
-      width: '450px',
+      width: '500px', // Tăng chiều rộng một chút cho đẹp hơn
       data: {
         courseId: this.courseId,
-        gradeData: { ...gradeData } // Truyền một bản sao để tránh thay đổi dữ liệu gốc
+        gradeData: { ...gradeData }
       },
-      disableClose: true
+      disableClose: true,
+      panelClass: 'grade-dialog-container' // Thêm class để custom style
     });
 
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-        this.loadGrades(); // Tải lại bảng điểm sau khi cập nhật thành công
+        this.loadGrades();
       }
     });
   }
@@ -89,7 +93,7 @@ export class GradeManagementComponent implements OnInit, AfterViewInit {
   private showNotification(message: string, panelClass: 'success' | 'error'): void {
     this.snackBar.open(message, 'Close', {
       duration: 3000,
-      panelClass: [panelClass]
+      panelClass: [panelClass, 'custom-snackbar'] // Thêm class để custom style
     });
   }
 }

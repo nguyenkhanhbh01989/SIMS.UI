@@ -368,63 +368,6 @@ $shadow-heavy: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
   }
 }
 
-// Legend Section
-.legend {
-    display: flex;
-    justify-content: flex-end;
-    gap: 16px;
-    margin-bottom: 12px;
-    font-size: 0.9em;
-    .legend-item {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-    }
-    .color-box {
-        width: 14px;
-        height: 14px;
-        border-radius: 2px;
-        border: 1px solid rgba(0, 0, 0, 0.2);
-    }
-    .attended {
-        background-color: #d4edda;
-    } // Màu xanh lá cây nhạt
-    .absent {
-        background-color: #f8d7da;
-    } // Màu đỏ nhạt
-    .upcoming {
-        background-color: #d1ecf1;
-    } // Màu xanh dương nhạt
-}
-
-// Tùy chỉnh màu sắc cho các sự kiện trên lịch
-// Sử dụng ::ng-deep để style các component con của thư viện
-::ng-deep {
-    .cal-event-attended .cal-event-title,
-    .cal-event-attended .cal-event {
-        background-color: #d4edda !important;
-        border-color: #c3e6cb !important;
-        color: #155724 !important;
-    }
-    .cal-event-absent .cal-event-title,
-    .cal-event-absent .cal-event {
-        background-color: #f8d7da !important;
-        border-color: #f5c6cb !important;
-        color: #721c24 !important;
-    }
-    .cal-event-upcoming .cal-event-title,
-    .cal-event-upcoming .cal-event {
-        background-color: #d1ecf1 !important;
-        border-color: #bee5eb !important;
-        color: #0c5460 !important;
-    }
-}
-
-[ngSwitch] {
-    flex-grow: 1;
-    overflow-y: auto;
-}
-
 // Calendar Event Styling
 ::ng-deep {
   // Month View

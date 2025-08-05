@@ -94,6 +94,23 @@ export class MyScheduleComponent implements OnInit {
     });
   }
 
+  // Helper methods for UI
+  loadSchedule(): void {
+    this.loadEnrichedSchedule();
+  }
+
+  getTotalClasses(): number {
+    return this.events.length;
+  }
+
+  getAttendedClasses(): number {
+    return this.events.filter(event => event.meta?.status === 'Attended').length;
+  }
+
+  getUpcomingClasses(): number {
+    return this.events.filter(event => event.meta?.status === 'Upcoming').length;
+  }
+
   private mergeScheduleAndAttendance(
     scheduleEvents: CalculatedScheduleEvent[],
     attendanceMap: Map<string, any>,

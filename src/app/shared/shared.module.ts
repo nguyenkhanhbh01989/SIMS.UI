@@ -12,6 +12,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { SpinnerComponent } from './components/spinner/spinner.component';
 import { TruncatePipe } from './pipes/truncate.pipe';
 import { HighlightDirective } from './directives/highlight.directive';
+import { ConfirmDialogComponent } from './components/confirm-dialog/confirm-dialog.component';
 
 
 @NgModule({
@@ -19,7 +20,8 @@ import { HighlightDirective } from './directives/highlight.directive';
     // Khai báo các component, directive, pipe để có thể sử dụng trong các module khác
     SpinnerComponent,
     TruncatePipe,
-    HighlightDirective
+    HighlightDirective,
+    ConfirmDialogComponent
   ],
   imports: [
     CommonModule,

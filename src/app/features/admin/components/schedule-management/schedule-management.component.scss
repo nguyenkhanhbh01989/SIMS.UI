@@ -3,19 +3,37 @@
     padding: 24px;
 }
 
-.header {
+.toolbar {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    margin-bottom: 16px;
-    h1 {
-        margin: 0;
+    gap: 16px;
+    margin-bottom: 24px;
+    .toolbar-title {
+        h1 {
+            margin: 0;
+            font-size: 1.8em;
+        }
+        p {
+            margin: 0;
+            font-size: 1em;
+            color: rgba(0, 0, 0, 0.6);
+        }
+    }
+    .spacer {
+        flex: 1 1 auto;
+    }
+    button[mat-flat-button] {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 40px;
     }
 }
 
 .filter-field {
     width: 100%;
-    margin-bottom: 16px;
+    max-width: 500px;
+    margin-bottom: 24px;
 }
 
 .loading-shade {
@@ -28,12 +46,79 @@
 .table-container {
     position: relative;
     overflow: auto;
+    max-height: calc(100vh - 300px);
 }
 
 table {
     width: 100%;
 }
 
-.mat-column-actions {
-    width: 120px;
+.class-info-cell {
+    display: flex;
+    flex-direction: column;
+    .course-name {
+        font-weight: 500;
+    }
+    .teacher-name {
+        font-size: 0.9em;
+        color: rgba(0, 0, 0, 0.7);
+    }
+}
+
+.day-chip {
+    background-color: #e3f2fd !important;
+    color: #1e88e5 !important;
+}
+
+.time-chip {
+    background-color: #f3e5f5 !important;
+    color: #8e24aa !important;
+}
+
+.location-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(0, 0, 0, 0.8);
+    mat-icon {
+        font-size: 20px;
+        width: 20px;
+        height: 20px;
+        color: #757575;
+    }
+}
+
+.actions-header {
+    text-align: center !important;
+}
+
+.schedule-row {
+    transition: background-color 0.2s ease-in-out;
+    &:hover {
+        background-color: #f5f5f5;
+    }
+}
+
+.no-data-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    text-align: center;
+    color: #9e9e9e;
+    mat-icon {
+        font-size: 48px;
+        width: 48px;
+        height: 48px;
+        margin-bottom: 16px;
+    }
+    span {
+        font-size: 1.1em;
+        font-weight: 500;
+    }
+    p {
+        margin-top: 8px;
+        font-size: 0.9em;
+    }
 }

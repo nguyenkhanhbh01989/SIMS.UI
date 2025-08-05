@@ -6,8 +6,11 @@ import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { AdminService, Enrollment } from '../../services/admin.service';
+import { AdminService, Enrollment, Course } from '../../services/admin.service';
 import { EnrollmentDialogComponent } from '../dialogs/enrollment-dialog/enrollment-dialog.component';
+import { FormControl } from '@angular/forms';
+import { debounceTime, distinctUntilChanged, startWith, switchMap, catchError } from 'rxjs/operators';
+import { Observable, of } from 'rxjs';
 
 @Component({
   selector: 'app-enrollment-management',
@@ -16,9 +19,14 @@ import { EnrollmentDialogComponent } from '../dialogs/enrollment-dialog/enrollme
   styleUrls: ['./enrollment-management.component.scss']
 })
 export class EnrollmentManagementComponent implements OnInit, AfterViewInit {
-  // **THAY ĐỔI:** Cập nhật các cột để khớp với API mới
-  displayedColumns: string[] = ['courseName', 'studentName', 'studentEmail', 'enrolledAt', 'actions'];
+  displayedColumns: string[] = ['courseInfo', 'studentInfo', 'enrolledAt', 'actions'];
   dataSource = new MatTableDataSource<Enrollment>();
+  isLoading = true;
+
+  courseFilter = new FormControl<number | 'all'>('all');
+  searchFilter = new FormControl('');
+  
+  courses$: Observable<Course[]>;
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
@@ -27,75 +35,105 @@ export class EnrollmentManagementComponent implements OnInit, AfterViewInit {
     private adminService: AdminService,
     public dialog: MatDialog,
     private snackBar: MatSnackBar
-  ) {}
+  ) {
+    this.courses$ = this.adminService.getCourses();
+  }
 
   ngOnInit(): void {
-    this.loadEnrollments();
+    // Logic sẽ được xử lý trong ngAfterViewInit
   }
 
   ngAfterViewInit(): void {
-    this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;
-
-    // **CẬP NHẬT:** Đơn giản hóa filterPredicate vì dữ liệu đã phẳng
-    this.dataSource.filterPredicate = (data: Enrollment, filter: string) => {
-      const dataStr = Object.values(data).join(' ').toLowerCase();
-      return dataStr.includes(filter);
+    this.dataSource.sortingDataAccessor = (item, property) => {
+        switch (property) {
+            case 'courseInfo': return item.courseName;
+            case 'studentInfo': return item.studentName;
+            default: return (item as any)[property];
+        }
     };
-  }
-
-  loadEnrollments(): void {
-    this.adminService.getEnrollments().subscribe({
-      next: (data) => {
-        this.dataSource.data = data;
-      },
-      error: (err) => this.showNotification('Error loading enrollments', 'error')
+    
+    // Lắng nghe sự thay đổi của bộ lọc môn học
+    this.courseFilter.valueChanges.pipe(
+      startWith('all'),
+      // **SỬA LỖI:** Không dùng tap và finalize ở đây
+      switchMap(courseId => {
+        this.isLoading = true; // <-- Đặt isLoading = true ngay trước khi gọi API
+        const request$ = courseId === 'all'
+          ? this.adminService.getEnrollments()
+          : this.adminService.getEnrollmentsByCourseId(courseId as number);
+        
+        return request$.pipe(
+          catchError(() => {
+            this.showNotification('Error loading enrollments', 'error');
+            return of([]); // Trả về mảng rỗng nếu có lỗi
+          })
+        );
+      })
+    ).subscribe((data: Enrollment[]) => {
+      this.isLoading = false; // <-- Đặt isLoading = false khi nhận được dữ liệu (kể cả khi lỗi)
+      this.dataSource.data = data;
+      this.dataSource.paginator = this.paginator;
+      this.applyClientSideFilter();
     });
+
+    // Lắng nghe sự thay đổi của ô tìm kiếm
+    this.searchFilter.valueChanges.pipe(
+      debounceTime(300),
+      distinctUntilChanged()
+    ).subscribe(() => this.applyClientSideFilter());
   }
 
-  applyFilter(event: Event): void {
-    const filterValue = (event.target as HTMLInputElement).value;
-    this.dataSource.filter = filterValue.trim().toLowerCase();
-
+  applyClientSideFilter() {
+    this.dataSource.filter = (this.searchFilter.value || '').trim().toLowerCase();
     if (this.dataSource.paginator) {
       this.dataSource.paginator.firstPage();
     }
   }
 
-  // Mở dialog để thêm đăng ký mới
   openEnrollmentDialog(): void {
     const dialogRef = this.dialog.open(EnrollmentDialogComponent, {
       width: '450px',
-      disableClose: true
+      disableClose: true,
+      panelClass: 'custom-dialog-container'
     });
 
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-        this.loadEnrollments();
+        // Tải lại dữ liệu bằng cách kích hoạt lại valueChanges
+        this.courseFilter.setValue(this.courseFilter.value);
       }
     });
   }
 
-  // Xóa một đăng ký
   deleteEnrollment(enrollment: Enrollment): void {
     const confirmation = confirm(`Are you sure you want to unenroll "${enrollment.studentName}" from the course "${enrollment.courseName}"?`);
-    
+
     if (confirmation) {
-      // **CẬP NHẬT:** Truyền đúng các tham số
-      this.adminService.deleteEnrollment(enrollment.courseId, enrollment.studentId).subscribe({
-        next: () => {
-          this.showNotification('Enrollment deleted successfully', 'success');
-          this.loadEnrollments();
-        },
-        error: (err) => this.showNotification(`Error deleting enrollment: ${err.error?.message || 'Unknown error'}`, 'error')
-      });
+        this.adminService.deleteEnrollment(enrollment.courseId, enrollment.studentId).subscribe({
+          next: () => {
+            this.showNotification('Enrollment deleted successfully', 'success');
+            this.courseFilter.setValue(this.courseFilter.value);
+          },
+          error: (err: any) => this.showNotification(`Error deleting enrollment: ${err.error?.message || 'Unknown error'}`, 'error')
+        });
     }
+  }
+
+  getAvatarText(name: string): string {
+    if (!name || name.trim() === 'N/A' || name.trim() === '') {
+      return '?';
+    }
+    const nameParts = name.trim().split(' ');
+    const firstInitial = nameParts[0] ? nameParts[0][0] : '';
+    const lastInitial = nameParts.length > 1 ? nameParts[nameParts.length - 1][0] : '';
+    return (firstInitial + lastInitial).toUpperCase();
   }
 
   private showNotification(message: string, panelClass: 'success' | 'error'): void {
     this.snackBar.open(message, 'Close', {
       duration: 3000,
-      panelClass: [panelClass]
+      panelClass: [panelClass, 'custom-snackbar']
     });
   }
 }

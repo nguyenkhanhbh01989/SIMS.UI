@@ -1,5 +1,3 @@
-// Đường dẫn: src/app/features/admin/admin.module.ts
-
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -17,6 +15,10 @@ import { DashboardComponent } from './dashboard/dashboard.component';
 import { MonitoringComponent } from './components/monitoring/monitoring.component';
 import { GradeMonitorComponent } from './components/grade-monitor/grade-monitor.component';
 import { AttendanceMonitorComponent } from './components/attendance-monitor/attendance-monitor.component';
+import { GradeEditDialogComponent } from './components/dialogs/grade-edit-dialog/grade-edit-dialog.component';
+import { AttendanceCreateDialogComponent } from './components/dialogs/attendance-create-dialog/attendance-create-dialog.component';
+import { ScheduleManagementComponent } from './components/schedule-management/schedule-management.component';
+import { ScheduleDialogComponent } from './components/dialogs/schedule-dialog/schedule-dialog.component';
 
 // Import các module của Angular Material
 import { MatTableModule } from '@angular/material/table';
@@ -33,13 +35,11 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
-import { MatTabsModule } from '@angular/material/tabs';           
+import { MatTabsModule } from '@angular/material/tabs';
 import { MatCheckboxModule } from '@angular/material/checkbox';
-import { GradeEditDialogComponent } from './components/dialogs/grade-edit-dialog/grade-edit-dialog.component';
-import { AttendanceCreateDialogComponent } from './components/dialogs/attendance-create-dialog/attendance-create-dialog.component';
-import { ScheduleManagementComponent } from './components/schedule-management/schedule-management.component';
-import { ScheduleDialogComponent } from './components/dialogs/schedule-dialog/schedule-dialog.component';   
-
+import { MatChipsModule } from '@angular/material/chips';                 // <-- THÊM MODULE CÒN THIẾU
+import { MatAutocompleteModule } from '@angular/material/autocomplete';   // <-- THÊM MODULE CÒN THIẾU
+import { MatCardModule } from '@angular/material/card';                     // <-- THÊM MODULE CÒN THIẾU
 
 @NgModule({
   declarations: [
@@ -79,7 +79,10 @@ import { ScheduleDialogComponent } from './components/dialogs/schedule-dialog/sc
     MatDatepickerModule,
     MatNativeDateModule,
     MatTabsModule,
-    MatCheckboxModule
+    MatCheckboxModule,
+    MatChipsModule,
+    MatAutocompleteModule,
+    MatCardModule
   ]
 })
 export class AdminModule { }

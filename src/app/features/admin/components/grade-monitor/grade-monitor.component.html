@@ -1,80 +1,103 @@
 <!-- Đường dẫn: src/app/features/admin/components/grade-monitor/grade-monitor.component.html -->
 
 <div class="monitor-tab-content">
-    <!-- Thanh công cụ -->
     <div class="toolbar">
         <mat-form-field appearance="outline" class="search-filter">
             <mat-label>Search Student</mat-label>
             <input matInput (keyup)="applyFilter($event)" placeholder="Enter name or ID">
             <mat-icon matSuffix>search</mat-icon>
         </mat-form-field>
-        <!-- Nút "Refresh" để tải lại dữ liệu -->
         <button mat-icon-button (click)="loadGrades()" matTooltip="Refresh Data">
       <mat-icon>refresh</mat-icon>
     </button>
     </div>
 
-    <!-- Trạng thái tải -->
     <div *ngIf="isLoading" class="loading-shade">
         <mat-spinner></mat-spinner>
     </div>
 
-    <!-- Bảng dữ liệu -->
-    <div class="table-container mat-elevation-z8">
+    <div class="table-container mat-elevation-z8" [hidden]="isLoading">
         <table mat-table [dataSource]="dataSource" matSort>
 
-            <!-- Student ID Column -->
-            <ng-container matColumnDef="studentId">
-                <th mat-header-cell *matHeaderCellDef mat-sort-header> Student ID </th>
-                <td mat-cell *matCellDef="let row"> {{row.studentId}} </td>
-            </ng-container>
-
-            <!-- Student Name Column -->
-            <ng-container matColumnDef="studentName">
-                <th mat-header-cell *matHeaderCellDef mat-sort-header> Student Name </th>
-                <td mat-cell *matCellDef="let row"> {{row.studentName}} </td>
+            <!-- **CẢI TIẾN UI:** Cột Student (Avatar + Tên + ID) -->
+            <ng-container matColumnDef="student">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header="student"> Student </th>
+                <td mat-cell *matCellDef="let row">
+                    <div class="student-cell">
+                        <div class="student-avatar">{{ getAvatarText(row.studentName) }}</div>
+                        <div class="student-info">
+                            <span class="student-name">{{ row.studentName }}</span>
+                            <span class="student-id">ID: {{ row.studentId }}</span>
+                        </div>
+                    </div>
+                </td>
             </ng-container>
 
             <!-- Midterm Column -->
             <ng-container matColumnDef="midterm">
-                <th mat-header-cell *matHeaderCellDef mat-sort-header> Midterm </th>
-                <td mat-cell *matCellDef="let row"> {{row.midterm ?? 'N/A'}} </td>
+                <th mat-header-cell *matHeaderCellDef mat-sort-header class="grade-header"> Midterm </th>
+                <td mat-cell *matCellDef="let row" class="grade-cell">
+                    <mat-chip-listbox>
+                        <mat-chip>{{row.midterm ?? '–'}}</mat-chip>
+                    </mat-chip-listbox>
+                </td>
             </ng-container>
 
             <!-- Final Column -->
             <ng-container matColumnDef="final">
-                <th mat-header-cell *matHeaderCellDef mat-sort-header> Final </th>
-                <td mat-cell *matCellDef="let row"> {{row.final ?? 'N/A'}} </td>
+                <th mat-header-cell *matHeaderCellDef mat-sort-header class="grade-header"> Final </th>
+                <td mat-cell *matCellDef="let row" class="grade-cell">
+                    <mat-chip-listbox>
+                        <mat-chip>{{row.final ?? '–'}}</mat-chip>
+                    </mat-chip-listbox>
+                </td>
+            </ng-container>
+
+            <!-- Other Column -->
+            <ng-container matColumnDef="other">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header class="grade-header"> Other </th>
+                <td mat-cell *matCellDef="let row" class="grade-cell">
+                    <mat-chip-listbox>
+                        <mat-chip>{{row.other ?? '–'}}</mat-chip>
+                    </mat-chip-listbox>
+                </td>
             </ng-container>
 
             <!-- Total Column -->
             <ng-container matColumnDef="total">
-                <th mat-header-cell *matHeaderCellDef mat-sort-header> Total </th>
-                <td mat-cell *matCellDef="let row"><b>{{row.total ?? 'N/A'}}</b></td>
+                <th mat-header-cell *matHeaderCellDef mat-sort-header class="grade-header"> Total </th>
+                <td mat-cell *matCellDef="let row" class="grade-cell">
+                    <mat-chip-listbox>
+                        <mat-chip color="primary" selected><b>{{row.total ?? '–'}}</b></mat-chip>
+                    </mat-chip-listbox>
+                </td>
             </ng-container>
 
             <!-- Updated At Column -->
             <ng-container matColumnDef="updatedAt">
                 <th mat-header-cell *matHeaderCellDef mat-sort-header> Last Updated </th>
-                <td mat-cell *matCellDef="let row"> {{row.updatedAt | date:'short'}} </td>
+                <td mat-cell *matCellDef="let row" class="updated-at-cell"> {{row.updatedAt | date:'short'}} </td>
             </ng-container>
 
             <!-- Actions Column -->
             <ng-container matColumnDef="actions">
-                <th mat-header-cell *matHeaderCellDef> Actions </th>
+                <th mat-header-cell *matHeaderCellDef class="actions-header"> Actions </th>
                 <td mat-cell *matCellDef="let row">
-                    <button mat-icon-button color="primary" (click)="openGradeEditDialog(row)" matTooltip="Edit Grades">
+                    <button mat-icon-button color="primary" (click)="openGradeEditDialog(row)" matTooltip="Update Grades">
             <mat-icon>edit_note</mat-icon>
           </button>
                 </td>
             </ng-container>
 
-            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+            <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="grade-row"></tr>
 
             <tr class="mat-row" *matNoDataRow>
                 <td class="mat-cell" [attr.colspan]="displayedColumns.length">
-                    No grade data available for this course.
+                    <div class="no-data-placeholder">
+                        <mat-icon>info</mat-icon>
+                        <span>No grade data has been entered for this course.</span>
+                    </div>
                 </td>
             </tr>
         </table>

@@ -6,15 +6,18 @@ import { MyEnrolledCoursesComponent } from './components/my-enrolled-courses/my-
 import { MyGradesComponent } from './components/my-grades/my-grades.component';
 import { MyAttendanceComponent } from './components/my-attendance/my-attendance.component';
 import { MyScheduleComponent } from './components/my-schedule/my-schedule.component';
+import { DashboardComponent } from './dashboard/dashboard.component';
 
 const routes: Routes = [
-  // Route mặc định của student module
-  { path: '', redirectTo: 'my-courses', pathMatch: 'full' },
+  // Route mặc định của student module - chuyển đến dashboard
+  { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+  // Route cho dashboard
+  { path: 'dashboard', component: DashboardComponent },
   // Route cho trang danh sách môn học đã đăng ký
   { path: 'my-courses', component: MyEnrolledCoursesComponent },
   // Route để xem điểm của một môn học
   { path: 'courses/:id/grades', component: MyGradesComponent },
-  //rou để xem thời khóa biểu 
+  // Route để xem thời khóa biểu 
   { path: 'schedule', component: MyScheduleComponent },
   // Route để xem lịch sử điểm danh của một môn học
   { path: 'courses/:id/attendance', component: MyAttendanceComponent }

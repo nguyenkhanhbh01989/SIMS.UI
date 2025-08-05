@@ -2,10 +2,19 @@
 
 import { Component, OnInit } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatDialog } from '@angular/material/dialog';
 import { CalendarEvent, CalendarView } from 'angular-calendar';
-import { startOfDay, endOfDay, subDays, addDays, endOfMonth, isSameDay, isSameMonth, addHours } from 'date-fns';
-import { map } from 'rxjs/operators';
+import { map, finalize } from 'rxjs/operators';
 import { TeacherService, CalculatedScheduleEvent } from '../../services/teacher.service';
+import { ScheduleEventDialogComponent } from '../dialogs/schedule-event-dialog/schedule-event-dialog.component';
+
+// Định nghĩa màu sắc cho các sự kiện
+const eventColors: any = {
+  blue: { primary: '#1e90ff', secondary: '#D1E8FF' },
+  red: { primary: '#ad2121', secondary: '#FAE3E3' },
+  yellow: { primary: '#e3bc08', secondary: '#FDF1BA' },
+  green: { primary: '#28a745', secondary: '#d4edda' },
+};
 
 @Component({
   selector: 'app-my-schedule',
@@ -15,18 +24,15 @@ import { TeacherService, CalculatedScheduleEvent } from '../../services/teacher.
 })
 export class MyScheduleComponent implements OnInit {
   isLoading = true;
-  
-  // Cấu hình cho thư viện lịch
-  view: CalendarView = CalendarView.Week; // Chế độ xem mặc định là Tuần
-  CalendarView = CalendarView; // Để có thể truy cập từ template
-  viewDate: Date = new Date(); // Ngày hiện tại
-
-  // Mảng chứa các sự kiện sẽ hiển thị trên lịch
+  view: CalendarView = CalendarView.Week;
+  CalendarView = CalendarView;
+  viewDate: Date = new Date();
   events: CalendarEvent[] = [];
 
   constructor(
     private teacherService: TeacherService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private dialog: MatDialog // Inject MatDialog
   ) {}
 
   ngOnInit(): void {
@@ -35,35 +41,53 @@ export class MyScheduleComponent implements OnInit {
 
   loadSchedule(): void {
     this.isLoading = true;
-    this.teacherService.getMySchedule().pipe(
-      // Chuyển đổi dữ liệu từ API sang định dạng mà thư viện lịch yêu cầu
-      map((apiEvents: CalculatedScheduleEvent[]) => {
-        return apiEvents.map((event: CalculatedScheduleEvent): CalendarEvent => {
-          return {
-            title: `${event.courseName} - ${event.location}`,
-            // Kết hợp ngày và giờ để tạo đối tượng Date hoàn chỉnh
-            start: new Date(`${event.specificDate}T${event.startTime}`),
-            end: new Date(`${event.specificDate}T${event.endTime}`),
-            color: { primary: '#1e90ff', secondary: '#D1E8FF' }, // Màu sắc tùy chọn
-            meta: {
-              courseId: event.courseId
-            }
-          };
-        });
-      })
-    ).subscribe({
-      next: (calendarEvents) => {
-        this.events = calendarEvents;
-        this.isLoading = false;
-      },
-      error: (err) => {
-        this.isLoading = false;
-        this.showNotification('Error loading schedule', 'error');
+    this.teacherService.getMySchedule()
+      .pipe(
+        finalize(() => this.isLoading = false),
+        map((apiEvents: CalculatedScheduleEvent[]) => this.transformApiEvents(apiEvents))
+      )
+      .subscribe({
+        next: (calendarEvents) => {
+          this.events = calendarEvents;
+        },
+        error: (err) => {
+          this.showNotification('Error loading schedule', 'error');
+        }
+      });
+  }
+
+  // **CẢI TIẾN UI:** Tự động gán màu cho từng môn học
+  private transformApiEvents(apiEvents: CalculatedScheduleEvent[]): CalendarEvent[] {
+    const courseColorMap = new Map<number, any>();
+    const colorKeys = Object.keys(eventColors);
+    let colorIndex = 0;
+
+    return apiEvents.map((event: CalculatedScheduleEvent): CalendarEvent => {
+      if (!courseColorMap.has(event.courseId)) {
+        courseColorMap.set(event.courseId, eventColors[colorKeys[colorIndex % colorKeys.length]]);
+        colorIndex++;
       }
+
+      return {
+        title: `${event.courseName} - <strong>${event.location}</strong>`,
+        start: new Date(`${event.specificDate}T${event.startTime}`),
+        end: new Date(`${event.specificDate}T${event.endTime}`),
+        color: courseColorMap.get(event.courseId),
+        meta: {
+          ...event // Lưu lại toàn bộ thông tin gốc để hiển thị trong dialog
+        }
+      };
     });
   }
 
-  // Hàm để thay đổi chế độ xem (Ngày, Tuần, Tháng)
+  // **CẢI TIẾN UX:** Mở dialog khi click vào sự kiện
+  handleEvent(action: string, event: CalendarEvent): void {
+    this.dialog.open(ScheduleEventDialogComponent, {
+      width: '500px',
+      data: event
+    });
+  }
+
   setView(view: CalendarView) {
     this.view = view;
   }
@@ -71,7 +95,7 @@ export class MyScheduleComponent implements OnInit {
   private showNotification(message: string, panelClass: 'success' | 'error'): void {
     this.snackBar.open(message, 'Close', {
       duration: 3000,
-      panelClass: [panelClass]
+      panelClass: [panelClass, 'custom-snackbar']
     });
   }
 }

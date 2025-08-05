@@ -8,6 +8,8 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { AdminService, ScheduleView } from '../../services/admin.service';
 import { ScheduleDialogComponent } from '../dialogs/schedule-dialog/schedule-dialog.component';
+import { finalize } from 'rxjs/operators';
+// Không cần import ConfirmDialogComponent nữa
 
 @Component({
   selector: 'app-schedule-management',
@@ -16,7 +18,8 @@ import { ScheduleDialogComponent } from '../dialogs/schedule-dialog/schedule-dia
   styleUrls: ['./schedule-management.component.scss']
 })
 export class ScheduleManagementComponent implements OnInit, AfterViewInit {
-  displayedColumns: string[] = ['id', 'courseName', 'teacherName', 'dayOfWeek', 'time', 'location', 'actions'];
+  // **CẢI TIẾN UI:** Cập nhật lại các cột
+  displayedColumns: string[] = ['classInfo', 'dayOfWeek', 'time', 'location', 'actions'];
   dataSource = new MatTableDataSource<ScheduleView>();
   isLoading = true;
 
@@ -36,20 +39,29 @@ export class ScheduleManagementComponent implements OnInit, AfterViewInit {
   ngAfterViewInit(): void {
     this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;
+    // Tùy chỉnh cách sort cho cột tổng hợp
+    this.dataSource.sortingDataAccessor = (item, property) => {
+      switch (property) {
+        case 'classInfo': return item.courseName;
+        default: return (item as any)[property];
+      }
+    };
   }
 
   loadSchedules(): void {
     this.isLoading = true;
-    this.adminService.getSchedules().subscribe({
-      next: (data) => {
-        this.dataSource.data = data;
-        this.isLoading = false;
-      },
-      error: (err) => {
-        this.isLoading = false;
-        this.showNotification('Error loading schedules', 'error');
-      }
-    });
+    this.adminService.getSchedules()
+      .pipe(
+        finalize(() => this.isLoading = false)
+      )
+      .subscribe({
+        next: (data) => {
+          this.dataSource.data = data;
+        },
+        error: (err) => {
+          this.showNotification('Error loading schedules', 'error');
+        }
+      });
   }
 
   applyFilter(event: Event): void {
@@ -61,7 +73,8 @@ export class ScheduleManagementComponent implements OnInit, AfterViewInit {
     const dialogRef = this.dialog.open(ScheduleDialogComponent, {
       width: '500px',
       data: schedule ? { scheduleId: schedule.id, courseId: schedule.courseId } : null,
-      disableClose: true
+      disableClose: true,
+      panelClass: 'custom-dialog-container'
     });
 
     dialogRef.afterClosed().subscribe(result => {
@@ -71,6 +84,7 @@ export class ScheduleManagementComponent implements OnInit, AfterViewInit {
     });
   }
 
+  // **GIỮ NGUYÊN:** Sử dụng confirm() của trình duyệt
   deleteSchedule(schedule: ScheduleView): void {
     if (confirm(`Are you sure you want to delete the schedule for "${schedule.courseName}" on ${schedule.dayOfWeek}?`)) {
       this.adminService.deleteSchedule(schedule.id).subscribe({
@@ -86,7 +100,7 @@ export class ScheduleManagementComponent implements OnInit, AfterViewInit {
   private showNotification(message: string, panelClass: 'success' | 'error'): void {
     this.snackBar.open(message, 'Close', {
       duration: 3000,
-      panelClass: [panelClass]
+      panelClass: [panelClass, 'custom-snackbar']
     });
   }
 }

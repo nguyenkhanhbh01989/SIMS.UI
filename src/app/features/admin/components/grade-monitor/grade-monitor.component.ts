@@ -6,10 +6,9 @@ import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
-// **SỬA LẠI DÒNG IMPORT NÀY**
 import { AdminService, StudentGrade } from '../../services/admin.service';
-// import { StudentGrade } from '../../models/student-grade.model'; // <-- XÓA DÒNG CŨ
 import { GradeEditDialogComponent } from '../dialogs/grade-edit-dialog/grade-edit-dialog.component';
+import { finalize } from 'rxjs/operators';
 
 @Component({
   selector: 'app-grade-monitor',
@@ -18,11 +17,10 @@ import { GradeEditDialogComponent } from '../dialogs/grade-edit-dialog/grade-edi
   styleUrls: ['./grade-monitor.component.scss']
 })
 export class GradeMonitorComponent implements OnChanges, AfterViewInit {
-  // Nhận courseId từ component cha (MonitoringComponent)
   @Input() courseId!: number;
 
-  // Cấu hình cho bảng dữ liệu
-  displayedColumns: string[] = ['studentId', 'studentName', 'midterm', 'final', 'total', 'updatedAt', 'actions'];
+  // **CẢI TIẾN UI:** Cập nhật lại các cột
+  displayedColumns: string[] = ['student', 'midterm', 'final', 'other', 'total', 'updatedAt', 'actions'];
   dataSource = new MatTableDataSource<StudentGrade>();
   isLoading = false;
 
@@ -35,51 +33,57 @@ export class GradeMonitorComponent implements OnChanges, AfterViewInit {
     private snackBar: MatSnackBar
   ) {}
 
-  // Gán Paginator và Sort sau khi view được khởi tạo
   ngAfterViewInit(): void {
     this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;
+    // Tùy chỉnh cách sort cho cột tổng hợp
+    this.dataSource.sortingDataAccessor = (item, property) => {
+      switch (property) {
+        case 'student': return item.studentName;
+        default: return (item as any)[property];
+      }
+    };
   }
 
-  // Tự động chạy khi giá trị @Input() courseId thay đổi
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['courseId'] && changes['courseId'].currentValue) {
       this.loadGrades();
     }
   }
 
-  // Tải danh sách điểm của môn học
   loadGrades(): void {
     if (!this.courseId) return;
 
     this.isLoading = true;
-    this.adminService.getGradesByCourse(this.courseId).subscribe({
-      next: (data: StudentGrade[]) => { // Thêm kiểu dữ liệu để rõ ràng hơn
-        this.dataSource.data = data;
-        this.isLoading = false;
-      },
-      error: (err: any) => { // Thêm kiểu dữ liệu để rõ ràng hơn
-        this.isLoading = false;
-        this.showNotification('Error loading grades', 'error');
-      }
-    });
+    this.adminService.getGradesByCourse(this.courseId)
+      .pipe(
+        // **CẢI TIẾN UX:** Đảm bảo spinner luôn tắt
+        finalize(() => this.isLoading = false)
+      )
+      .subscribe({
+        next: (data: StudentGrade[]) => {
+          this.dataSource.data = data;
+        },
+        error: (err: any) => {
+          this.showNotification('Error loading grades', 'error');
+        }
+      });
   }
 
-  // Áp dụng bộ lọc tìm kiếm
   applyFilter(event: Event): void {
     const filterValue = (event.target as HTMLInputElement).value;
     this.dataSource.filter = filterValue.trim().toLowerCase();
   }
 
-   // Mở dialog để sửa điểm
   openGradeEditDialog(grade: StudentGrade): void {
     const dialogRef = this.dialog.open(GradeEditDialogComponent, {
-      width: '400px',
+      width: '500px', // Tăng chiều rộng một chút
       data: {
         courseId: this.courseId,
-        gradeData: grade
+        gradeData: { ...grade } // Truyền bản sao
       },
-      disableClose: true
+      disableClose: true,
+      panelClass: 'grade-dialog-container'
     });
 
     dialogRef.afterClosed().subscribe(result => {
@@ -89,10 +93,21 @@ export class GradeMonitorComponent implements OnChanges, AfterViewInit {
     });
   }
 
+  // **CẢI TIẾN UI:** Hàm để lấy chữ cái đầu cho avatar
+  getAvatarText(name: string): string {
+    if (!name || name.trim() === 'N/A') {
+      return '?';
+    }
+    const nameParts = name.trim().split(' ');
+    const firstInitial = nameParts[0] ? nameParts[0][0] : '';
+    const lastInitial = nameParts.length > 1 ? nameParts[nameParts.length - 1][0] : '';
+    return (firstInitial + lastInitial).toUpperCase();
+  }
+
   private showNotification(message: string, panelClass: 'success' | 'error'): void {
     this.snackBar.open(message, 'Close', {
       duration: 3000,
-      panelClass: [panelClass]
+      panelClass: [panelClass, 'custom-snackbar']
     });
   }
 }

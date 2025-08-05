@@ -49,4 +49,20 @@ export class CourseDetailComponent implements OnInit {
       console.error("Course ID is missing!");
     }
   }
+
+  // Helper methods for statistics
+  getStudentCount(): number {
+    // Mock data - replace with actual service call
+    return 25;
+  }
+
+  getSessionCount(): number {
+    // Mock data - replace with actual service call
+    return 12;
+  }
+
+  getAttendanceRate(): number {
+    // Mock data - replace with actual service call
+    return 85;
+  }
 }

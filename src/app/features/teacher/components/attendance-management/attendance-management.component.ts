@@ -94,6 +94,26 @@ export class AttendanceManagementComponent implements OnInit, AfterViewInit {
     });
   }
 
+  // Helper methods for statistics
+  getPresentCount(): number {
+    return this.dataSource.data.filter(record => record.isPresent).length;
+  }
+
+  getAbsentCount(): number {
+    return this.dataSource.data.filter(record => !record.isPresent).length;
+  }
+
+  getTotalCount(): number {
+    return this.dataSource.data.length;
+  }
+
+  getAttendanceRate(): number {
+    const total = this.getTotalCount();
+    if (total === 0) return 0;
+    const present = this.getPresentCount();
+    return Math.round((present / total) * 100);
+  }
+
   private showNotification(message: string, panelClass: 'success' | 'error'): void {
     this.snackBar.open(message, 'Close', {
       duration: 3000,

@@ -1,7 +1,6 @@
 // Đường dẫn: src/app/features/admin/components/grade-monitor/grade-monitor.component.scss
-// Sử dụng lại các style chung cho các tab giám sát
 .monitor-tab-content {
-    padding: 24px 8px; // Thêm padding để không bị dính vào viền tab
+    padding: 24px 8px;
 }
 
 .toolbar {
@@ -24,8 +23,90 @@
 .table-container {
     position: relative;
     overflow: auto;
+    max-height: calc(100vh - 400px); // Điều chỉnh chiều cao cho phù hợp với layout tab
 }
 
 table {
     width: 100%;
+}
+
+// Cột Student
+.student-cell {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.student-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #e8eaf6;
+    color: #3f51b5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    flex-shrink: 0; // Ngăn avatar bị co lại
+}
+
+.student-info {
+    display: flex;
+    flex-direction: column;
+    .student-name {
+        font-weight: 500;
+    }
+    .student-id {
+        font-size: 0.85em;
+        color: rgba(0, 0, 0, 0.6);
+    }
+}
+
+// Cột điểm
+.grade-header,
+.grade-cell {
+    text-align: right !important;
+    justify-content: flex-end;
+}
+
+.mat-mdc-chip {
+    min-width: 50px;
+    justify-content: center;
+}
+
+.updated-at-cell {
+    font-size: 0.85em;
+    color: rgba(0, 0, 0, 0.6);
+    white-space: nowrap; // Ngăn ngày tháng bị xuống dòng
+}
+
+.actions-header {
+    text-align: center !important;
+}
+
+.grade-row {
+    transition: background-color 0.2s ease-in-out;
+    &:hover {
+        background-color: #f5f5f5;
+    }
+}
+
+.no-data-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    text-align: center;
+    color: #9e9e9e;
+    mat-icon {
+        font-size: 48px;
+        width: 48px;
+        height: 48px;
+        margin-bottom: 16px;
+    }
+    span {
+        font-size: 1.1em;
+        font-weight: 500;
+    }
 }

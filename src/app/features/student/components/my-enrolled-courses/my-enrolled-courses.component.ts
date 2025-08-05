@@ -55,6 +55,17 @@ export class MyEnrolledCoursesComponent implements OnInit, AfterViewInit {
     this.dataSource.filter = filterValue.trim().toLowerCase();
   }
 
+  // Helper methods for statistics
+  getActiveCoursesCount(): number {
+    // For now, return total courses as active (you can modify this logic based on your needs)
+    return this.dataSource.data.length;
+  }
+
+  getCompletedCoursesCount(): number {
+    // For now, return 0 as completed (you can modify this logic based on your needs)
+    return 0;
+  }
+
   private showNotification(message: string, panelClass: 'success' | 'error'): void {
     this.snackBar.open(message, 'Close', {
       duration: 3000,

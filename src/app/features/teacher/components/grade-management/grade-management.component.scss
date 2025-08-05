@@ -1,30 +1,102 @@
 // Đường dẫn: src/app/features/teacher/components/grade-management/grade-management.component.scss
+
 .list-container {
     padding: 24px 8px;
-}
-
-.toolbar {
+  }
+  
+  .toolbar {
     display: flex;
     align-items: center;
     gap: 16px;
     margin-bottom: 16px;
-    .search-filter {
-        flex-grow: 1;
+  
+    .toolbar-title {
+      h2 {
+        margin: 0;
+      }
+      p {
+        margin: 0;
+        font-size: 0.9em;
+        color: rgba(0, 0, 0, 0.6);
+      }
     }
-}
-
-.loading-shade {
+  
+    .spacer {
+      flex: 1 1 auto;
+    }
+  
+    .search-filter {
+      width: 300px;
+    }
+  }
+  
+  .loading-shade {
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 48px;
-}
-
-.table-container {
+  }
+  
+  .table-container {
     position: relative;
     overflow: auto;
-}
-
-table {
+    // Đặt chiều cao tối đa để header dính lại (sticky)
+    max-height: calc(100vh - 250px);
+  }
+  
+  table {
     width: 100%;
-}
+  }
+  
+  // Căn phải các cột điểm
+  .grade-header, .grade-cell {
+    text-align: right !important;
+    justify-content: flex-end;
+  }
+  
+  .student-name-cell {
+    font-weight: 500;
+  }
+  
+  .updated-at-cell {
+    font-size: 0.85em;
+    color: rgba(0, 0, 0, 0.6);
+  }
+  
+  .actions-header {
+    text-align: center !important;
+  }
+  
+  // Style cho mat-chip
+  .mat-mdc-chip {
+    min-width: 50px;
+    justify-content: center;
+  }
+  
+  // Thông báo khi không có dữ liệu
+  .no-data-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    text-align: center;
+    color: #9e9e9e;
+  
+    mat-icon {
+      font-size: 48px;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 16px;
+    }
+  
+    span {
+      font-size: 1.1em;
+      font-weight: 500;
+    }
+  
+    p {
+      margin-top: 8px;
+      font-size: 0.9em;
+    }
+  }

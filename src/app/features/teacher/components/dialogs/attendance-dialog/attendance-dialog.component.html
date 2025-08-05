@@ -1,35 +1,116 @@
 <!-- Đường dẫn: src/app/features/teacher/components/dialogs/attendance-dialog/attendance-dialog.component.html -->
 
-<h1 mat-dialog-title>New Attendance Session</h1>
-
-<div mat-dialog-content [formGroup]="attendanceForm">
-    <div class="loading-overlay" *ngIf="isLoading">
-        <mat-spinner diameter="50"></mat-spinner>
-    </div>
-
-    <mat-form-field appearance="outline">
-        <mat-label>Attendance Date</mat-label>
-        <input matInput [matDatepicker]="picker" formControlName="attendanceDate" required>
-        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
-        <mat-datepicker #picker></mat-datepicker>
-    </mat-form-field>
-
-    <h3 class="student-list-header">Student List</h3>
-    <div class="student-list-container" formArrayName="attendances">
-        <div *ngFor="let studentControl of attendanceControls.controls; let i = index" [formGroupName]="i" class="student-row">
-            <span class="student-name">{{ students[i].fullName || students[i].email }}</span>
-            <mat-checkbox formControlName="isPresent">Present</mat-checkbox>
-            <mat-form-field appearance="outline" class="note-field">
-                <mat-label>Note</mat-label>
-                <input matInput formControlName="note">
-            </mat-form-field>
+<div class="attendance-dialog-container">
+    <!-- Dialog Header -->
+    <div class="dialog-header">
+        <div class="header-icon">
+            <mat-icon>checklist</mat-icon>
+        </div>
+        <div class="header-content">
+            <h1 class="dialog-title">New Attendance Session</h1>
+            <p class="dialog-subtitle">Record student attendance for this course</p>
         </div>
     </div>
-</div>
 
-<div mat-dialog-actions align="end">
-    <button mat-button (click)="onCancel()" [disabled]="isLoading">Cancel</button>
-    <button mat-raised-button color="primary" (click)="onSave()" [disabled]="attendanceForm.invalid || isLoading">
-    {{ isLoading ? 'Saving...' : 'Save' }}
-  </button>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" *ngIf="isLoading">
+        <div class="loading-content">
+            <mat-spinner diameter="48"></mat-spinner>
+            <p class="loading-text">Loading students...</p>
+        </div>
+    </div>
+
+    <!-- Dialog Content -->
+    <div class="dialog-content" [formGroup]="attendanceForm">
+        <!-- Date Selection Section -->
+        <div class="form-section">
+            <div class="section-header">
+                <mat-icon class="section-icon">event</mat-icon>
+                <h3 class="section-title">Session Date</h3>
+            </div>
+            <div class="date-field-container">
+                <mat-form-field appearance="outline" class="date-field">
+                    <mat-label>Attendance Date</mat-label>
+                    <input matInput [matDatepicker]="picker" formControlName="attendanceDate" required placeholder="Select attendance date">
+                    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                    <mat-error *ngIf="attendanceForm.get('attendanceDate')?.hasError('required')">
+                        Attendance date is required
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+
+        <!-- Student List Section -->
+        <div class="form-section">
+            <div class="section-header">
+                <mat-icon class="section-icon">groups</mat-icon>
+                <h3 class="section-title">Student Attendance</h3>
+                <div class="section-subtitle">
+                    <span class="student-count">{{ students.length }} students</span>
+                </div>
+            </div>
+
+            <div class="student-list-container" formArrayName="attendances">
+                <div class="student-list-header">
+                    <div class="list-stats">
+                        <div class="stat-item">
+                            <mat-icon class="stat-icon present">check_circle</mat-icon>
+                            <span class="stat-text">{{ getPresentCount() }} Present</span>
+                        </div>
+                        <div class="stat-item">
+                            <mat-icon class="stat-icon absent">cancel</mat-icon>
+                            <span class="stat-text">{{ getAbsentCount() }} Absent</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="student-list">
+                    <div *ngFor="let studentControl of attendanceControls.controls; let i = index" 
+                         [formGroupName]="i" 
+                         class="student-card">
+                        <div class="student-info">
+                            <div class="student-avatar">
+                                <mat-icon>account_circle</mat-icon>
+                            </div>
+                            <div class="student-details">
+                                <div class="student-name">{{ students[i].fullName || students[i].email }}</div>
+                                <div class="student-id">ID: {{ students[i].studentId }}</div>
+                            </div>
+                        </div>
+
+                        <div class="attendance-controls">
+                            <div class="attendance-toggle">
+                                <mat-slide-toggle formControlName="isPresent" class="present-toggle">
+                                    <span class="toggle-label">{{ studentControl.get('isPresent')?.value ? 'Present' : 'Absent' }}</span>
+                                </mat-slide-toggle>
+                            </div>
+
+                            <mat-form-field appearance="outline" class="note-field">
+                                <mat-label>Note (Optional)</mat-label>
+                                <input matInput formControlName="note" placeholder="Add a note...">
+                                <mat-icon matSuffix>note</mat-icon>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dialog Actions -->
+    <div class="dialog-actions">
+        <button mat-stroked-button (click)="onCancel()" [disabled]="isLoading" class="cancel-btn">
+            <mat-icon>close</mat-icon>
+            <span>Cancel</span>
+        </button>
+        
+        <button mat-raised-button color="primary" (click)="onSave()" 
+                [disabled]="attendanceForm.invalid || isLoading" 
+                class="save-btn">
+            <mat-icon *ngIf="!isLoading">save</mat-icon>
+            <mat-spinner diameter="20" *ngIf="isLoading"></mat-spinner>
+            <span>{{ isLoading ? 'Saving...' : 'Save Session' }}</span>
+        </button>
+    </div>
 </div>
