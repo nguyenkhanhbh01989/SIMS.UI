@@ -1,0 +1,46 @@
+// Đường dẫn: src/app/features/student/components/my-attendance/my-attendance.component.scss
+.attendance-container {
+    padding: 24px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.header {
+    margin-bottom: 16px;
+    h1 {
+        margin-top: 8px;
+        text-align: center;
+    }
+}
+
+.loading-shade {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 48px;
+}
+
+.table-container {
+    position: relative;
+    overflow: auto;
+}
+
+table {
+    width: 100%;
+}
+
+.status {
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 500;
+    color: white;
+}
+
+.status-present {
+    background-color: #28a745; // Green
+}
+
+.status-absent {
+    background-color: #dc3545; // Red
+}

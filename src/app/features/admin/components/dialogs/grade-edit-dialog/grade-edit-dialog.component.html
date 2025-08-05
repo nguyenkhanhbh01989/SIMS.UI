@@ -1,0 +1,36 @@
+<!-- Đường dẫn: src/app/features/admin/components/dialogs/grade-edit-dialog/grade-edit-dialog.component.html -->
+
+<h1 mat-dialog-title>Edit Grades for {{ data.gradeData.studentName }}</h1>
+
+<div mat-dialog-content [formGroup]="gradeForm">
+    <div class="loading-overlay" *ngIf="isLoading">
+        <mat-spinner diameter="50"></mat-spinner>
+    </div>
+
+    <mat-form-field appearance="outline">
+        <mat-label>Midterm Score</mat-label>
+        <input matInput type="number" formControlName="midterm" min="0" max="100">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+        <mat-label>Final Score</mat-label>
+        <input matInput type="number" formControlName="final" min="0" max="100">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+        <mat-label>Other Score</mat-label>
+        <input matInput type="number" formControlName="other" min="0" max="100">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+        <mat-label>Total Score</mat-label>
+        <input matInput type="number" formControlName="total" min="0" max="100">
+    </mat-form-field>
+</div>
+
+<div mat-dialog-actions align="end">
+    <button mat-button (click)="onCancel()" [disabled]="isLoading">Cancel</button>
+    <button mat-raised-button color="primary" (click)="onSave()" [disabled]="gradeForm.invalid || isLoading">
+    {{ isLoading ? 'Saving...' : 'Save' }}
+  </button>
+</div>

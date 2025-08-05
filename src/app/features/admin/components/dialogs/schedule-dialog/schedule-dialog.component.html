@@ -1,0 +1,56 @@
+<!-- Đường dẫn: src/app/features/admin/components/dialogs/schedule-dialog/schedule-dialog.component.html -->
+
+<h1 mat-dialog-title>{{ dialogTitle }}</h1>
+
+<div mat-dialog-content [formGroup]="scheduleForm">
+    <div class="loading-overlay" *ngIf="isLoading">
+        <mat-spinner diameter="50"></mat-spinner>
+    </div>
+
+    <!-- Course Selection -->
+    <mat-form-field appearance="outline">
+        <mat-label>Select Course</mat-label>
+        <mat-select formControlName="courseId" required>
+            <mat-option *ngFor="let course of courses$ | async" [value]="course.id">
+                {{ course.name }} ({{ course.semester }})
+            </mat-option>
+        </mat-select>
+        <mat-error *ngIf="scheduleForm.get('courseId')?.hasError('required')">Course is required</mat-error>
+    </mat-form-field>
+
+    <!-- Day of Week Selection -->
+    <mat-form-field appearance="outline">
+        <mat-label>Day of Week</mat-label>
+        <mat-select formControlName="dayOfWeek" required>
+            <mat-option *ngFor="let day of daysOfWeek" [value]="day.value">
+                {{ day.viewValue }}
+            </mat-option>
+        </mat-select>
+        <mat-error *ngIf="scheduleForm.get('dayOfWeek')?.hasError('required')">Day of week is required</mat-error>
+    </mat-form-field>
+
+    <!-- **THAY ĐỔI:** Time Slot Selection -->
+    <mat-form-field appearance="outline">
+        <mat-label>Time Slot</mat-label>
+        <mat-select formControlName="slotNumber" required>
+            <mat-option *ngFor="let slot of timeSlots" [value]="slot.slotNumber">
+                {{ slot.viewValue }}
+            </mat-option>
+        </mat-select>
+        <mat-error *ngIf="scheduleForm.get('slotNumber')?.hasError('required')">Time slot is required</mat-error>
+    </mat-form-field>
+
+    <!-- Location Input -->
+    <mat-form-field appearance="outline">
+        <mat-label>Location / Room</mat-label>
+        <input matInput formControlName="location" required>
+        <mat-error *ngIf="scheduleForm.get('location')?.hasError('required')">Location is required</mat-error>
+    </mat-form-field>
+</div>
+
+<div mat-dialog-actions align="end">
+    <button mat-button (click)="onCancel()" [disabled]="isLoading">Cancel</button>
+    <button mat-raised-button color="primary" (click)="onSave()" [disabled]="scheduleForm.invalid || isLoading">
+    {{ isLoading ? 'Saving...' : 'Save' }}
+  </button>
+</div>

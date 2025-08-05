@@ -1,0 +1,25 @@
+// Đường dẫn: src/app/features/teacher/components/course-detail/course-detail.component.scss
+.detail-container {
+    padding: 24px;
+}
+
+.header {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    .back-button {
+        align-self: flex-start; // Đặt nút quay lại ở góc
+    }
+    h1 {
+        margin: 0;
+    }
+}
+
+.nav-icon {
+    margin-right: 8px;
+}
+
+.tab-content {
+    padding-top: 20px;
+}

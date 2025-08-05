@@ -1,0 +1,32 @@
+<!-- Đường dẫn: src/app/layout/main-layout/main-layout.component.html -->
+
+<mat-sidenav-container class="sidenav-container">
+    <!-- Sidenav (Menu bên trái) -->
+    <mat-sidenav #drawer class="sidenav" fixedInViewport [attr.role]="'navigation'" [mode]="'side'" [opened]="true">
+        <mat-toolbar>SIMS Menu</mat-toolbar>
+        <mat-nav-list>
+            <!-- Hiển thị các mục menu động dựa trên vai trò -->
+            <a mat-list-item *ngFor="let item of currentNavItems" [routerLink]="item.route" routerLinkActive="active-link">
+        {{ item.name }}
+      </a>
+        </mat-nav-list>
+    </mat-sidenav>
+
+    <!-- Nội dung chính -->
+    <mat-sidenav-content>
+        <!-- Toolbar (Thanh công cụ trên cùng) -->
+        <mat-toolbar color="primary">
+            <span>Student Information Management System</span>
+            <span class="spacer"></span>
+            <span *ngIf="currentUser">Hello, {{ currentUser.fullName }}</span>
+            <button mat-icon-button (click)="logout()" aria-label="Logout button">
+        <mat-icon>logout</mat-icon>
+      </button>
+        </mat-toolbar>
+
+        <!-- Nơi hiển thị nội dung của các trang con -->
+        <main class="main-content">
+            <router-outlet></router-outlet>
+        </main>
+    </mat-sidenav-content>
+</mat-sidenav-container>

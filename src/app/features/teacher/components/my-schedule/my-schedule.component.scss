@@ -1,0 +1,56 @@
+// Đường dẫn: src/app/features/teacher/components/my-schedule/my-schedule.component.scss
+.schedule-container {
+    padding: 24px;
+    // Đặt chiều cao để lịch hiển thị đẹp hơn
+    height: calc(100vh - 64px - 48px); // 100% chiều cao - chiều cao toolbar - padding
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.calendar-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    .view-date-title {
+        margin: 0;
+        font-size: 1.5em;
+    }
+}
+
+.view-switch {
+    .mat-mdc-stroked-button {
+        border-radius: 0;
+        &:first-child {
+            border-top-left-radius: 4px;
+            border-bottom-left-radius: 4px;
+        }
+        &:last-child {
+            border-top-right-radius: 4px;
+            border-bottom-right-radius: 4px;
+        }
+    }
+    .active {
+        background-color: #3f51b5;
+        color: white;
+    }
+}
+
+.loading-shade {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+}
+
+// Cho phép lịch co giãn
+[ngSwitch] {
+    flex-grow: 1;
+    overflow-y: auto;
+}

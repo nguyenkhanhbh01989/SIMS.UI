@@ -1,0 +1,55 @@
+<!-- Đường dẫn: src/app/features/student/components/my-grades/my-grades.component.html -->
+
+<div class="grades-container">
+    <div class="header">
+        <a mat-flat-button routerLink="/student/my-courses" class="back-button">
+            <mat-icon>arrow_back</mat-icon>
+            <span>Back to My Courses</span>
+        </a>
+    </div>
+
+    <!-- Trạng thái tải -->
+    <div *ngIf="isLoading" class="loading-shade">
+        <mat-spinner></mat-spinner>
+    </div>
+
+    <!-- Nội dung chính -->
+    <div *ngIf="(gradeData$ | async) as grade; else noData" [hidden]="isLoading">
+        <h1>Grades for {{ grade.courseName }}</h1>
+
+        <div class="table-container mat-elevation-z8">
+            <table mat-table [dataSource]="[
+        { item: 'Midterm Score', score: grade.midterm },
+        { item: 'Final Score', score: grade.final },
+        { item: 'Other Score', score: grade.other },
+        { item: 'Total Score', score: grade.total, isTotal: true }
+      ]">
+
+                <!-- Item Column -->
+                <ng-container matColumnDef="item">
+                    <th mat-header-cell *matHeaderCellDef> Component </th>
+                    <td mat-cell *matCellDef="let element" [class.total-row]="element.isTotal"> {{element.item}} </td>
+                </ng-container>
+
+                <!-- Score Column -->
+                <ng-container matColumnDef="score">
+                    <th mat-header-cell *matHeaderCellDef class="score-header"> Score </th>
+                    <td mat-cell *matCellDef="let element" [class.total-row]="element.isTotal" class="score-cell">
+                        {{element.score ?? 'Not available'}}
+                    </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- Template hiển thị khi không có dữ liệu hoặc có lỗi -->
+    <ng-template #noData>
+        <div *ngIf="!isLoading" class="placeholder">
+            <mat-icon>error_outline</mat-icon>
+            <p>Could not load grade data for this course.</p>
+        </div>
+    </ng-template>
+</div>

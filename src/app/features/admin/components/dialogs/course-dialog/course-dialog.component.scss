@@ -1,0 +1,35 @@
+// Đường dẫn: src/app/features/admin/components/dialogs/course-dialog/course-dialog.component.scss
+[mat-dialog-content] {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+mat-form-field {
+    width: 100%;
+}
+
+.loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.7);
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+}
+
+// Style cho 2 ô ngày tháng nằm cạnh nhau
+.date-inputs {
+    display: flex;
+    gap: 16px;
+    width: 100%;
+    mat-form-field {
+        flex: 1;
+    }
+}

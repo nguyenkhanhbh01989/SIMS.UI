@@ -1,0 +1,86 @@
+<!-- Đường dẫn: src/app/features/admin/components/user-management/user-management.component.html -->
+
+<div class="management-container">
+    <div class="header">
+        <h1>User Management</h1>
+        <button mat-raised-button color="primary" (click)="openUserDialog()">
+      <mat-icon>add</mat-icon>
+      Add User
+    </button>
+    </div>
+
+    <!-- Thanh công cụ lọc -->
+    <div class="filter-toolbar">
+        <mat-form-field appearance="outline" class="role-filter">
+            <mat-label>Filter by Role</mat-label>
+            <mat-select [formControl]="roleFilter">
+                <mat-option value="All">All Roles</mat-option>
+                <mat-option value="Admin">Admin</mat-option>
+                <mat-option value="Teacher">Teacher</mat-option>
+                <mat-option value="Student">Student</mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="search-filter">
+            <mat-label>Search Users</mat-label>
+            <input matInput [formControl]="searchFilter" placeholder="Search by name, email..." #input>
+            <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+    </div>
+
+    <div class="table-container mat-elevation-z8">
+        <table mat-table [dataSource]="dataSource" matSort>
+            <!-- Các cột giữ nguyên như cũ -->
+            <!-- ID Column -->
+            <ng-container matColumnDef="id">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header> User ID </th>
+                <td mat-cell *matCellDef="let row"> {{row.id}} </td>
+            </ng-container>
+            <!-- Full Name Column -->
+            <ng-container matColumnDef="fullName">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header> Full Name </th>
+                <td mat-cell *matCellDef="let row"> {{row.fullName || 'N/A'}} </td>
+            </ng-container>
+            <!-- Email Column -->
+            <ng-container matColumnDef="email">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header> Email </th>
+                <td mat-cell *matCellDef="let row"> {{row.email}} </td>
+            </ng-container>
+            <!-- Role Column -->
+            <ng-container matColumnDef="role">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header> Role </th>
+                <td mat-cell *matCellDef="let row"> {{row.role}} </td>
+            </ng-container>
+            <!-- Status Column -->
+            <ng-container matColumnDef="isActive">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header> Status </th>
+                <td mat-cell *matCellDef="let row">
+                    <span class="status" [class.status-active]="row.isActive" [class.status-inactive]="!row.isActive">
+            {{ row.isActive ? 'Active' : 'Inactive' }}
+          </span>
+                </td>
+            </ng-container>
+            <!-- Actions Column -->
+            <ng-container matColumnDef="actions">
+                <th mat-header-cell *matHeaderCellDef> Actions </th>
+                <td mat-cell *matCellDef="let row">
+                    <button mat-icon-button color="primary" (click)="openUserDialog(row)" matTooltip="Edit User Profile">
+            <mat-icon>edit</mat-icon>
+          </button>
+                    <button mat-icon-button color="warn" (click)="toggleUserStatus(row)" matTooltip="Toggle Status">
+            <mat-icon>{{ row.isActive ? 'toggle_off' : 'toggle_on' }}</mat-icon>
+          </button>
+                </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+            <tr class="mat-row" *matNoDataRow>
+                <td class="mat-cell" colspan="6">No data matching the filter "{{input.value}}"</td>
+            </tr>
+        </table>
+
+        <mat-paginator [pageSizeOptions]="[10, 25, 50]" aria-label="Select page of users"></mat-paginator>
+    </div>
+</div>

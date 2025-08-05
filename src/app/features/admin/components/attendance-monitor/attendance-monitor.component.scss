@@ -1,0 +1,49 @@
+// Đường dẫn: src/app/features/admin/components/attendance-monitor/attendance-monitor.component.scss
+.monitor-tab-content {
+    padding: 24px 8px;
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    .date-filter {
+        width: 250px;
+    }
+    .spacer {
+        flex: 1 1 auto;
+    }
+}
+
+.loading-shade {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 48px;
+}
+
+.table-container {
+    position: relative;
+    overflow: auto;
+}
+
+table {
+    width: 100%;
+}
+
+.status {
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 500;
+    color: white;
+}
+
+.status-present {
+    background-color: #28a745; // Green
+}
+
+.status-absent {
+    background-color: #dc3545; // Red
+}

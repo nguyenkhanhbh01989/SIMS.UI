@@ -1,0 +1,38 @@
+// Đường dẫn: src/app/features/admin/components/monitoring/monitoring.component.scss
+.monitoring-container {
+    padding: 24px;
+}
+
+.header {
+    margin-bottom: 16px;
+    h1 {
+        margin: 0;
+    }
+}
+
+.course-selector {
+    width: 100%;
+    max-width: 500px;
+    margin-bottom: 24px;
+}
+
+.monitoring-content {
+    margin-top: 16px;
+}
+
+.placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px;
+    color: #9e9e9e;
+    border: 2px dashed #e0e0e0;
+    border-radius: 8px;
+    margin-top: 24px;
+    mat-icon {
+        font-size: 48px;
+        width: 48px;
+        height: 48px;
+    }
+}

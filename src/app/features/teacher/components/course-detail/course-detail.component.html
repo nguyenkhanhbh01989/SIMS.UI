@@ -1,0 +1,26 @@
+<!-- Đường dẫn: src/app/features/teacher/components/course-detail/course-detail.component.html -->
+
+<div class="detail-container">
+    <div class="header">
+        <a mat-flat-button routerLink="/teacher/my-courses" class="back-button">
+            <mat-icon>arrow_back</mat-icon>
+            <span>Back to My Courses</span>
+        </a>
+        <!-- Hiển thị tên môn học một cách động -->
+        <h1>Manage {{ courseName$ | async }}</h1>
+    </div>
+
+    <!-- Thanh điều hướng Tab -->
+    <nav mat-tab-nav-bar [tabPanel]="tabPanel" mat-stretch-tabs="false" mat-align-tabs="start">
+        <a mat-tab-link *ngFor="let link of navLinks" [routerLink]="link.link" routerLinkActive #rla="routerLinkActive" [active]="rla.isActive">
+            <mat-icon class="nav-icon">{{ link.icon }}</mat-icon>
+            {{ link.label }}
+        </a>
+    </nav>
+    <mat-tab-nav-panel #tabPanel></mat-tab-nav-panel>
+
+    <!-- Nơi hiển thị nội dung của các component con (các tab) -->
+    <div class="tab-content">
+        <router-outlet></router-outlet>
+    </div>
+</div>

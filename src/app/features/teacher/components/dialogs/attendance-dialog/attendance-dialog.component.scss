@@ -1,0 +1,48 @@
+// Đường dẫn: src/app/features/teacher/components/dialogs/attendance-dialog/attendance-dialog.component.scss
+[mat-dialog-content] {
+    position: relative;
+}
+
+.loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.7);
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+}
+
+.student-list-header {
+    margin-top: 16px;
+    margin-bottom: 8px;
+}
+
+.student-list-container {
+    max-height: 40vh;
+    overflow-y: auto;
+    padding-right: 8px;
+}
+
+.student-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 8px;
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+    .student-name {
+        flex: 1 1 auto;
+    }
+    .note-field {
+        width: 200px;
+        // Giảm kích thước của form field
+         ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+            display: none;
+        }
+    }
+}

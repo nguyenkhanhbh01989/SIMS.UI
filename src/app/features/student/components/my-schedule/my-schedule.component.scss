@@ -1,0 +1,671 @@
+// Đường dẫn: src/app/features/student/components/my-schedule/my-schedule.component.scss
+
+// Variables
+$primary-color: #2563eb;
+$primary-light: #3b82f6;
+$success-color: #10b981;
+$warning-color: #f59e0b;
+$danger-color: #ef4444;
+$background-light: #f8fafc;
+$background-card: #ffffff;
+$text-primary: #1e293b;
+$text-secondary: #64748b;
+$border-color: #e2e8f0;
+$shadow-light: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+$shadow-medium: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+$shadow-heavy: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+
+.schedule-container {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+  background: $background-light;
+  min-height: 100vh;
+}
+
+// Header Section
+.page-header {
+  margin-bottom: 32px;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  gap: 24px;
+
+  .header-text {
+    flex: 1;
+
+    .page-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: $text-primary;
+      margin: 0 0 8px 0;
+      background: linear-gradient(135deg, $primary-color, $primary-light);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .page-subtitle {
+      color: $text-secondary;
+      font-size: 1rem;
+      margin: 0;
+      font-weight: 400;
+    }
+  }
+
+  .header-actions {
+    .refresh-button {
+      border-radius: 12px;
+      padding: 8px 16px;
+      font-weight: 600;
+      box-shadow: $shadow-light;
+      transition: all 0.3s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: $shadow-medium;
+      }
+
+      mat-icon {
+        margin-right: 8px;
+      }
+    }
+  }
+}
+
+// Calendar Header
+.calendar-header {
+  background: $background-card;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 24px;
+  box-shadow: $shadow-medium;
+  border: 1px solid $border-color;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  .calendar-nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .nav-button {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: $primary-color;
+        color: white;
+        transform: scale(1.1);
+      }
+    }
+
+    .today-button {
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: $primary-color;
+        color: white;
+        transform: translateY(-2px);
+      }
+
+      mat-icon {
+        margin-right: 8px;
+      }
+    }
+
+    .view-date-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: $text-primary;
+      margin: 0;
+      min-width: 200px;
+    }
+  }
+
+  .view-switch {
+    display: flex;
+    gap: 8px;
+
+    .view-button {
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: 2px solid $border-color;
+
+      &:hover {
+        border-color: $primary-color;
+        color: $primary-color;
+      }
+
+      &.active {
+        background: $primary-color;
+        color: white;
+        border-color: $primary-color;
+      }
+
+      mat-icon {
+        margin-right: 6px;
+        font-size: 18px;
+        width: 18px;
+        height: 18px;
+      }
+    }
+  }
+}
+
+// Legend Section
+.legend-section {
+  background: $background-card;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 24px;
+  box-shadow: $shadow-light;
+  border: 1px solid $border-color;
+
+  .legend-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    color: $text-primary;
+    font-weight: 600;
+    font-size: 1rem;
+
+    mat-icon {
+      color: $primary-color;
+    }
+  }
+
+  .legend-items {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      .legend-color {
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+        border: 1px solid rgba(0, 0, 0, 0.2);
+
+        &.attended {
+          background: linear-gradient(135deg, $success-color, #059669);
+        }
+
+        &.absent {
+          background: linear-gradient(135deg, $danger-color, #dc2626);
+        }
+
+        &.upcoming {
+          background: linear-gradient(135deg, $primary-color, $primary-light);
+        }
+
+        &.completed {
+          background: linear-gradient(135deg, $text-secondary, #64748b);
+        }
+      }
+
+      .legend-text {
+        font-size: 0.875rem;
+        color: $text-primary;
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+// Loading State
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+.loading-content {
+  text-align: center;
+
+  .loading-text {
+    margin-top: 16px;
+    color: $text-secondary;
+    font-size: 1rem;
+  }
+}
+
+// Calendar Content
+.calendar-content {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 24px;
+
+  .calendar-wrapper {
+    background: $background-card;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: $shadow-medium;
+    border: 1px solid $border-color;
+    overflow: hidden;
+
+    .calendar-view {
+      height: 600px;
+
+      .calendar-component {
+        height: 100%;
+      }
+    }
+  }
+}
+
+// Schedule Summary
+.schedule-summary {
+  background: $background-card;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: $shadow-medium;
+  border: 1px solid $border-color;
+  height: fit-content;
+
+  .summary-header {
+    margin-bottom: 20px;
+
+    .summary-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: $text-primary;
+      margin: 0 0 4px 0;
+    }
+
+    .summary-subtitle {
+      color: $text-secondary;
+      font-size: 0.875rem;
+      margin: 0;
+    }
+  }
+
+  .summary-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    .summary-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid $border-color;
+      transition: all 0.3s ease;
+
+      &:hover {
+        transform: translateX(4px);
+        box-shadow: $shadow-medium;
+      }
+
+      .summary-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+
+        &.total {
+          background: linear-gradient(135deg, $primary-color, $primary-light);
+        }
+
+        &.attended {
+          background: linear-gradient(135deg, $success-color, #059669);
+        }
+
+        &.upcoming {
+          background: linear-gradient(135deg, $warning-color, #d97706);
+        }
+
+        mat-icon {
+          font-size: 20px;
+          width: 20px;
+          height: 20px;
+        }
+      }
+
+      .summary-content {
+        flex: 1;
+
+        .summary-number {
+          display: block;
+          font-size: 1.25rem;
+          font-weight: 700;
+          color: $text-primary;
+          line-height: 1;
+        }
+
+        .summary-label {
+          font-size: 0.875rem;
+          color: $text-secondary;
+          font-weight: 500;
+        }
+      }
+    }
+  }
+}
+
+// Legend Section
+.legend {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    margin-bottom: 12px;
+    font-size: 0.9em;
+    .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .color-box {
+        width: 14px;
+        height: 14px;
+        border-radius: 2px;
+        border: 1px solid rgba(0, 0, 0, 0.2);
+    }
+    .attended {
+        background-color: #d4edda;
+    } // Màu xanh lá cây nhạt
+    .absent {
+        background-color: #f8d7da;
+    } // Màu đỏ nhạt
+    .upcoming {
+        background-color: #d1ecf1;
+    } // Màu xanh dương nhạt
+}
+
+// Tùy chỉnh màu sắc cho các sự kiện trên lịch
+// Sử dụng ::ng-deep để style các component con của thư viện
+::ng-deep {
+    .cal-event-attended .cal-event-title,
+    .cal-event-attended .cal-event {
+        background-color: #d4edda !important;
+        border-color: #c3e6cb !important;
+        color: #155724 !important;
+    }
+    .cal-event-absent .cal-event-title,
+    .cal-event-absent .cal-event {
+        background-color: #f8d7da !important;
+        border-color: #f5c6cb !important;
+        color: #721c24 !important;
+    }
+    .cal-event-upcoming .cal-event-title,
+    .cal-event-upcoming .cal-event {
+        background-color: #d1ecf1 !important;
+        border-color: #bee5eb !important;
+        color: #0c5460 !important;
+    }
+}
+
+[ngSwitch] {
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+// Calendar Event Styling
+::ng-deep {
+  // Month View
+  .cal-month-view {
+    .cal-header {
+      background: linear-gradient(135deg, $background-light, #f1f5f9);
+      border-bottom: 2px solid $border-color;
+
+      .cal-header-cell {
+        padding: 12px;
+        font-weight: 600;
+        color: $text-primary;
+      }
+    }
+
+    .cal-days {
+      .cal-cell-row {
+        .cal-cell {
+          border: 1px solid $border-color;
+          transition: background-color 0.2s ease;
+
+          &:hover {
+            background-color: #f8fafc;
+          }
+
+          &.cal-today {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(59, 130, 246, 0.05));
+            border-color: $primary-color;
+          }
+        }
+      }
+    }
+
+    .cal-events {
+      .cal-event {
+        border-radius: 4px;
+        margin: 2px;
+        padding: 4px 8px;
+        font-size: 0.75rem;
+        font-weight: 500;
+
+        &.cal-event-attended {
+          background: linear-gradient(135deg, $success-color, #059669);
+          color: white;
+        }
+
+        &.cal-event-absent {
+          background: linear-gradient(135deg, $danger-color, #dc2626);
+          color: white;
+        }
+
+        &.cal-event-upcoming {
+          background: linear-gradient(135deg, $primary-color, $primary-light);
+          color: white;
+        }
+
+        &.cal-event-completed {
+          background: linear-gradient(135deg, $text-secondary, #64748b);
+          color: white;
+        }
+      }
+    }
+  }
+
+  // Week View
+  .cal-week-view {
+    .cal-header {
+      background: linear-gradient(135deg, $background-light, #f1f5f9);
+      border-bottom: 2px solid $border-color;
+
+      .cal-header-cell {
+        padding: 12px;
+        font-weight: 600;
+        color: $text-primary;
+      }
+    }
+
+    .cal-hour-odd {
+      background: #f8fafc;
+    }
+
+    .cal-event {
+      border-radius: 4px;
+      margin: 2px;
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      font-weight: 500;
+
+      &.cal-event-attended {
+        background: linear-gradient(135deg, $success-color, #059669);
+        color: white;
+      }
+
+      &.cal-event-absent {
+        background: linear-gradient(135deg, $danger-color, #dc2626);
+        color: white;
+      }
+
+      &.cal-event-upcoming {
+        background: linear-gradient(135deg, $primary-color, $primary-light);
+        color: white;
+      }
+
+      &.cal-event-completed {
+        background: linear-gradient(135deg, $text-secondary, #64748b);
+        color: white;
+      }
+    }
+  }
+
+  // Day View
+  .cal-day-view {
+    .cal-header {
+      background: linear-gradient(135deg, $background-light, #f1f5f9);
+      border-bottom: 2px solid $border-color;
+
+      .cal-header-cell {
+        padding: 12px;
+        font-weight: 600;
+        color: $text-primary;
+      }
+    }
+
+    .cal-hour-odd {
+      background: #f8fafc;
+    }
+
+    .cal-event {
+      border-radius: 4px;
+      margin: 2px;
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      font-weight: 500;
+
+      &.cal-event-attended {
+        background: linear-gradient(135deg, $success-color, #059669);
+        color: white;
+      }
+
+      &.cal-event-absent {
+        background: linear-gradient(135deg, $danger-color, #dc2626);
+        color: white;
+      }
+
+      &.cal-event-upcoming {
+        background: linear-gradient(135deg, $primary-color, $primary-light);
+        color: white;
+      }
+
+      &.cal-event-completed {
+        background: linear-gradient(135deg, $text-secondary, #64748b);
+        color: white;
+      }
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 1024px) {
+  .calendar-content {
+    grid-template-columns: 1fr;
+  }
+
+  .schedule-summary {
+    .summary-stats {
+      flex-direction: row;
+      flex-wrap: wrap;
+
+      .summary-card {
+        flex: 1;
+        min-width: 200px;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .schedule-container {
+    padding: 16px;
+  }
+
+  .header-content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+
+    .header-actions {
+      align-self: flex-end;
+    }
+  }
+
+  .calendar-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+
+    .calendar-nav {
+      justify-content: center;
+    }
+
+    .view-switch {
+      justify-content: center;
+    }
+  }
+
+  .legend-items {
+    justify-content: center;
+  }
+
+  .schedule-summary {
+    .summary-stats {
+      flex-direction: column;
+
+      .summary-card {
+        min-width: auto;
+      }
+    }
+  }
+}
+
+// Dark mode support
+@media (prefers-color-scheme: dark) {
+  .schedule-container {
+    background: #0f172a;
+  }
+
+  .calendar-header,
+  .legend-section,
+  .calendar-wrapper,
+  .schedule-summary {
+    background: #1e293b;
+    border-color: #334155;
+  }
+
+  .page-title {
+    background: linear-gradient(135deg, #60a5fa, #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .page-subtitle {
+    color: #94a3b8;
+  }
+}

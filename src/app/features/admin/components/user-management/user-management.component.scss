@@ -1,0 +1,57 @@
+// Đường dẫn: src/app/features/admin/components/user-management/user-management.component.scss
+.management-container {
+    padding: 24px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    h1 {
+        margin: 0;
+    }
+}
+
+.filter-toolbar {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+    .role-filter {
+        width: 200px;
+    }
+    .search-filter {
+        flex-grow: 1;
+    }
+}
+
+.table-container {
+    position: relative;
+    overflow: auto;
+}
+
+table {
+    width: 100%;
+}
+
+.status {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status-active {
+    background-color: #d1f2e1;
+    color: #0d6937;
+}
+
+.status-inactive {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.mat-column-actions {
+    width: 120px;
+    text-align: center;
+}

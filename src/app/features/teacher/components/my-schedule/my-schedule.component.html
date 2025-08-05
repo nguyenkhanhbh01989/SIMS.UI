@@ -1,0 +1,37 @@
+<!-- Đường dẫn: src/app/features/teacher/components/my-schedule/my-schedule.component.html -->
+
+<div class="schedule-container">
+    <div class="header">
+        <!-- Thanh điều hướng lịch -->
+        <div class="calendar-nav">
+            <button mat-icon-button mwlCalendarPreviousView [view]="view" [(viewDate)]="viewDate">
+        <mat-icon>chevron_left</mat-icon>
+      </button>
+            <button mat-button mwlCalendarToday [(viewDate)]="viewDate">Today</button>
+            <button mat-icon-button mwlCalendarNextView [view]="view" [(viewDate)]="viewDate">
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+            <h2 class="view-date-title">{{ viewDate | calendarDate:(view + 'ViewTitle'):'en' }}</h2>
+        </div>
+        <!-- Nút chọn chế độ xem -->
+        <div class="view-switch">
+            <button mat-stroked-button (click)="setView(CalendarView.Month)" [class.active]="view === CalendarView.Month">Month</button>
+            <button mat-stroked-button (click)="setView(CalendarView.Week)" [class.active]="view === CalendarView.Week">Week</button>
+            <button mat-stroked-button (click)="setView(CalendarView.Day)" [class.active]="view === CalendarView.Day">Day</button>
+        </div>
+    </div>
+
+    <div *ngIf="isLoading" class="loading-shade">
+        <mat-spinner></mat-spinner>
+    </div>
+
+    <!-- Lịch -->
+    <div [hidden]="isLoading" [ngSwitch]="view">
+        <mwl-calendar-month-view *ngSwitchCase="CalendarView.Month" [viewDate]="viewDate" [events]="events">
+        </mwl-calendar-month-view>
+        <mwl-calendar-week-view *ngSwitchCase="CalendarView.Week" [viewDate]="viewDate" [events]="events">
+        </mwl-calendar-week-view>
+        <mwl-calendar-day-view *ngSwitchCase="CalendarView.Day" [viewDate]="viewDate" [events]="events">
+        </mwl-calendar-day-view>
+    </div>
+</div>

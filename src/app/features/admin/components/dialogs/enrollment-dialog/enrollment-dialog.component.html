@@ -1,0 +1,42 @@
+<!-- Đường dẫn: src/app/features/admin/components/dialogs/enrollment-dialog/enrollment-dialog.component.html -->
+
+<h1 mat-dialog-title>Add New Enrollment</h1>
+
+<div mat-dialog-content [formGroup]="enrollmentForm">
+    <!-- Spinner hiển thị khi đang tải dữ liệu -->
+    <div *ngIf="isLoading" class="loading-overlay">
+        <mat-spinner diameter="50"></mat-spinner>
+    </div>
+
+    <!-- Form fields -->
+    <mat-form-field appearance="outline">
+        <mat-label>Select Student</mat-label>
+        <mat-select formControlName="studentId" required>
+            <mat-option>-- None --</mat-option>
+            <!-- Sử dụng async pipe để hiển thị danh sách sinh viên -->
+            <mat-option *ngFor="let student of students$ | async" [value]="student.id">
+                {{ student.fullName || student.email }}
+            </mat-option>
+        </mat-select>
+        <mat-error *ngIf="enrollmentForm.get('studentId')?.hasError('required')">Student is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+        <mat-label>Select Course</mat-label>
+        <mat-select formControlName="courseId" required>
+            <mat-option>-- None --</mat-option>
+            <!-- Sử dụng async pipe để hiển thị danh sách môn học -->
+            <mat-option *ngFor="let course of courses$ | async" [value]="course.id">
+                {{ course.name }} ({{ course.semester }})
+            </mat-option>
+        </mat-select>
+        <mat-error *ngIf="enrollmentForm.get('courseId')?.hasError('required')">Course is required</mat-error>
+    </mat-form-field>
+</div>
+
+<div mat-dialog-actions align="end">
+    <button mat-button (click)="onCancel()" [disabled]="isLoading">Cancel</button>
+    <button mat-raised-button color="primary" (click)="onSave()" [disabled]="enrollmentForm.invalid || isLoading">
+    {{ isLoading ? 'Saving...' : 'Save' }}
+  </button>
+</div>

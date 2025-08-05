@@ -1,0 +1,35 @@
+<!-- Đường dẫn: src/app/features/admin/components/dialogs/attendance-create-dialog/attendance-create-dialog.component.html -->
+
+<h1 mat-dialog-title>New Attendance Session</h1>
+
+<div mat-dialog-content [formGroup]="attendanceForm">
+    <div class="loading-overlay" *ngIf="isLoading">
+        <mat-spinner diameter="50"></mat-spinner>
+    </div>
+
+    <mat-form-field appearance="outline">
+        <mat-label>Attendance Date</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="attendanceDate" required>
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+
+    <h3 class="student-list-header">Student List</h3>
+    <div class="student-list-container" formArrayName="attendances">
+        <div *ngFor="let studentControl of attendanceControls.controls; let i = index" [formGroupName]="i" class="student-row">
+            <span class="student-name">{{ students[i].fullName || students[i].email }}</span>
+            <mat-checkbox formControlName="isPresent">Present</mat-checkbox>
+            <mat-form-field appearance="outline" class="note-field">
+                <mat-label>Note</mat-label>
+                <input matInput formControlName="note">
+            </mat-form-field>
+        </div>
+    </div>
+</div>
+
+<div mat-dialog-actions align="end">
+    <button mat-button (click)="onCancel()" [disabled]="isLoading">Cancel</button>
+    <button mat-raised-button color="primary" (click)="onSave()" [disabled]="attendanceForm.invalid || isLoading">
+    {{ isLoading ? 'Saving...' : 'Save' }}
+  </button>
+</div>

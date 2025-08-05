@@ -1,0 +1,31 @@
+// Đường dẫn: src/app/features/admin/components/grade-monitor/grade-monitor.component.scss
+// Sử dụng lại các style chung cho các tab giám sát
+.monitor-tab-content {
+    padding: 24px 8px; // Thêm padding để không bị dính vào viền tab
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    .search-filter {
+        flex-grow: 1;
+    }
+}
+
+.loading-shade {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 48px;
+}
+
+.table-container {
+    position: relative;
+    overflow: auto;
+}
+
+table {
+    width: 100%;
+}

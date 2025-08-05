@@ -1,0 +1,30 @@
+// Đường dẫn: src/app/features/teacher/components/student-list/student-list.component.scss
+.list-container {
+    padding: 24px 8px;
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    .search-filter {
+        flex-grow: 1;
+    }
+}
+
+.loading-shade {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 48px;
+}
+
+.table-container {
+    position: relative;
+    overflow: auto;
+}
+
+table {
+    width: 100%;
+}

@@ -1,0 +1,57 @@
+<!-- Đường dẫn: src/app/features/profile-edit/profile-edit.component.html -->
+
+<div class="profile-container">
+    <form [formGroup]="profileForm" (ngSubmit)="onSubmit()" class="profile-form">
+        <div class="form-header">
+            <h2>Update Your Profile</h2>
+            <p>Please complete your information to continue.</p>
+        </div>
+
+        <!-- Spinner hiển thị khi đang lưu -->
+        <div class="loading-overlay" *ngIf="isLoading">
+            <mat-spinner diameter="50"></mat-spinner>
+        </div>
+
+        <div class="form-content">
+            <mat-form-field appearance="outline">
+                <mat-label>Full Name</mat-label>
+                <input matInput formControlName="fullName" required cdkFocusInitial>
+                <mat-error *ngIf="profileForm.get('fullName')?.hasError('required')">Full Name is required</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+                <mat-label>Gender</mat-label>
+                <mat-select formControlName="gender" required>
+                    <!-- **CẬP NHẬT:** Gửi giá trị boolean -->
+                    <mat-option [value]="true">Male</mat-option>
+                    <mat-option [value]="false">Female</mat-option>
+                </mat-select>
+                <mat-error *ngIf="profileForm.get('gender')?.hasError('required')">Gender is required</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+                <mat-label>Phone Number</mat-label>
+                <input matInput formControlName="phoneNumber" required>
+                <mat-error *ngIf="profileForm.get('phoneNumber')?.hasError('required')">Phone Number is required</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+                <mat-label>Date of Birth</mat-label>
+                <input matInput [matDatepicker]="picker" formControlName="dateOfBirth" required>
+                <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+                <mat-error *ngIf="profileForm.get('dateOfBirth')?.hasError('required')">Date of Birth is required</mat-error>
+            </mat-form-field>
+
+            <!-- **CẬP NHẬT:** Thêm trường Department -->
+            <mat-form-field appearance="outline">
+                <mat-label>Department</mat-label>
+                <input matInput formControlName="department">
+            </mat-form-field>
+        </div>
+
+        <button mat-raised-button color="primary" type="submit" [disabled]="profileForm.invalid || isLoading" class="save-button">
+      {{ isLoading ? 'Saving...' : 'Save Profile' }}
+    </button>
+    </form>
+</div>
